@@ -1,3 +1,4 @@
+import { Carousel } from '@/components/common/Carousel';
 import { diveSites } from '@/data/diveSites';
 
 export function DiveSitesSection() {
@@ -12,7 +13,7 @@ export function DiveSitesSection() {
           </p>
         </div>
 
-        <div className="sites-grid">
+        <Carousel className="sites-grid" label="Dive sites">
           {diveSites.map((site) => (
             <article key={site.id} className="site-card">
               <img
@@ -34,7 +35,7 @@ export function DiveSitesSection() {
               <h3 className="site-name">{site.name}</h3>
             </article>
           ))}
-        </div>
+        </Carousel>
       </div>
     </section>
   );

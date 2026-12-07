@@ -1,3 +1,4 @@
+import { Carousel } from '@/components/common/Carousel';
 import { useGoogleReviews } from '@/hooks/useGoogleReviews';
 
 export function ReviewsSection() {
@@ -23,7 +24,7 @@ export function ReviewsSection() {
         </div>
       </div>
 
-      <div className="reviews-grid">
+      <Carousel className="reviews-grid" label="Customer reviews" tone="dark">
         {reviews.map((review) => (
           <article key={review.id} className="review-card">
             <div>
@@ -48,7 +49,7 @@ export function ReviewsSection() {
             </div>
           </article>
         ))}
-      </div>
+      </Carousel>
     </div>
   );
 }

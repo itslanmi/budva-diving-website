@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { Carousel } from '@/components/common/Carousel';
 import { experienceFilters, experiences } from '@/data/experiences';
 import type { BookingSelection } from '@/types/booking';
 import type { ExperienceFilter } from '@/types/experience';
@@ -47,7 +48,7 @@ export function ExperiencesSection({
           ))}
         </div>
 
-        <div className="cards-grid">
+        <Carousel className="cards-grid" label="Diving experiences" resetKey={activeFilter}>
           {filteredExperiences.map((item) => {
             const handleBookClick = () => {
               onSelectExperience({
@@ -119,7 +120,7 @@ export function ExperiencesSection({
               </article>
             );
           })}
-        </div>
+        </Carousel>
       </div>
     </section>
   );
