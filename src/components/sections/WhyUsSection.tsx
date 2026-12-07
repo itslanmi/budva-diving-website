@@ -16,7 +16,7 @@ export function WhyUsSection() {
           </p>
         </div>
 
-        <Carousel className="pillars-grid" label="Why dive with us" tone="dark">
+        <Carousel className="pillars-grid" label="Why dive with us" tone="dark" loop>
           {trustPillars.map((pillar) => (
             <div key={pillar.id} className="pillar-card">
               <div className="pillar-icon-box">
