@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { BookingModal } from '@/components/common/BookingModal';
-import { FloatingWhatsApp } from '@/components/common/FloatingWhatsApp';
 import { FooterSection } from '@/components/layout/FooterSection';
 import { Header } from '@/components/layout/Header';
 import { TopTrustBar } from '@/components/layout/TopTrustBar';
@@ -34,7 +33,6 @@ export function App() {
       </main>
 
       <FooterSection />
-      <FloatingWhatsApp />
 
       <BookingModal
         selection={selectedBooking}

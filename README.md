@@ -28,7 +28,7 @@ budva-diving-website/
 │       └── dive-sites/            # Web-optimized Budva dive site photos
 ├── src/
 │   ├── components/
-│   │   ├── common/                # BookingModal, FloatingWhatsApp, Icons
+│   │   ├── common/                # BookingModal, Carousel, Icons
 │   │   ├── layout/                # TopTrustBar, Header, FooterSection
 │   │   └── sections/              # Hero, Experiences, WhyUs, Reviews, DiveSites, FAQ
 │   ├── data/                      # Structured site config, courses, dive sites, FAQ, fallback reviews
