@@ -13,10 +13,14 @@ export const experiences: ExperienceItem[] = [
     id: 'intro-dive',
     title: 'Introductory Boat Dive at St. Nikola Island',
     categories: ['beginners'],
-    badge: { label: '★ Most Popular', variant: 'orange' },
+    badge: { label: 'Most Popular', variant: 'orange', starred: true },
     image: '/images/activities/activity-intro-dive-st-nikola.jpg',
     imageAlt: 'Beginner diver exploring St. Nikola Island with a PADI instructor',
-    meta: ['⏱ 3 – 3.5 Hours', '🚤 Boat Trip', '🕒 08:15 & 14:15 Daily'],
+    meta: [
+      { icon: 'duration', label: '3 – 3.5 Hours' },
+      { icon: 'boat', label: 'Boat Trip' },
+      { icon: 'schedule', label: '08:15 & 14:15 Daily' },
+    ],
     perks: [
       'No prior diving experience or license required',
       'Complete scuba gear & wetsuit included',
@@ -32,7 +36,11 @@ export const experiences: ExperienceItem[] = [
     badge: { label: 'Family Friendly', variant: 'green' },
     image: '/images/activities/activity-snorkeling-safari.jpg',
     imageAlt: 'Snorkeling boat trip around crystal-clear Adriatic bays in Budva',
-    meta: ['⏱ 3.5 – 4 Hours', '🚤 Scenic Cruise', '🕒 08:30'],
+    meta: [
+      { icon: 'duration', label: '3.5 – 4 Hours' },
+      { icon: 'boat', label: 'Scenic Cruise' },
+      { icon: 'schedule', label: '08:30' },
+    ],
     perks: [
       'Explore crystal-clear coves around St. Nikola & Budva coast',
       'High-end mask, snorkel, fins & safety flotation vest provided',
@@ -48,13 +56,17 @@ export const experiences: ExperienceItem[] = [
     badge: { label: 'Certified Only', variant: 'blue' },
     image: '/images/activities/activity-double-dive-boat-trip.jpg',
     imageAlt: 'Certified divers descending from our custom dive boat in Montenegro',
-    meta: ['⏱ 3.5 – 4 Hours', '🚤 2 Boat Dives', '🕒 08:15'],
+    meta: [
+      { icon: 'duration', label: '3.5 – 4 Hours' },
+      { icon: 'boat', label: '2 Boat Dives' },
+      { icon: 'schedule', label: '08:15' },
+    ],
     perks: [
       "Guided boat dives at Budva's premier reef & wreck sites",
       '12L/15L tanks, weights & professional PADI dive guide',
       'Relaxing boat cruise with refreshments during surface interval',
     ],
-    note: '💡 Bringing a partner? Add an Intro Dive or Snorkeling at checkout!',
+    note: 'Bringing a partner? Add an Intro Dive or Snorkeling at checkout!',
     priceEur: 90,
     trekksoftItemId: 'double-boat-dive',
   },
@@ -65,7 +77,11 @@ export const experiences: ExperienceItem[] = [
     badge: { label: 'Confidence Booster', variant: 'teal' },
     image: '/images/activities/activity-refresher-dive.jpg',
     imageAlt: 'PADI ReActivate scuba refresher dive with an instructor',
-    meta: ['⏱ 4 Hours', '🚤 Boat', '👥 Refresh Your Skills'],
+    meta: [
+      { icon: 'duration', label: '4 Hours' },
+      { icon: 'boat', label: 'Boat' },
+      { icon: 'group', label: 'Refresh Your Skills' },
+    ],
     perks: [
       'Ideal if you haven’t dived in the past 12+ months',
       'Quick dive theory review & essential safety skill practice',
@@ -81,7 +97,11 @@ export const experiences: ExperienceItem[] = [
     badge: { label: 'Short on Time?', variant: 'grey' },
     image: '/images/activities/activity-padi-scuba-diver.jpg',
     imageAlt: 'PADI Scuba Diver entry-level course in Budva',
-    meta: ['⏱ 2 Days', '📜 Max Depth 12m', '🚤 Boat Dives'],
+    meta: [
+      { icon: 'duration', label: '2 Days' },
+      { icon: 'depth', label: 'Max Depth 12m' },
+      { icon: 'boat', label: 'Boat Dives' },
+    ],
     perks: [
       'Lifetime international PADI license to dive under pro supervision',
       'Covers the first half of the full Open Water Diver course',
@@ -94,10 +114,14 @@ export const experiences: ExperienceItem[] = [
     id: 'padi-open-water',
     title: 'PADI Open Water Diver (Global License)',
     categories: ['courses'],
-    badge: { label: '★ Most Popular Course', variant: 'orange' },
+    badge: { label: 'Most Popular Course', variant: 'orange', starred: true },
     image: '/images/activities/activity-padi-open-water.jpg',
     imageAlt: 'PADI Open Water Diver certification training in the Adriatic Sea',
-    meta: ['⏱ 3 Days', '📜 Max Depth 18m', '🚤 5 Open Water Dives'],
+    meta: [
+      { icon: 'duration', label: '3 Days' },
+      { icon: 'depth', label: 'Max Depth 18m' },
+      { icon: 'boat', label: '5 Open Water Dives' },
+    ],
     perks: [
       'Worldwide certification to dive independently with a buddy',
       'Confined water skill training + 4 boat dives',
@@ -113,7 +137,11 @@ export const experiences: ExperienceItem[] = [
     badge: { label: 'Level Up to 30m', variant: 'blue' },
     image: '/images/activities/activity-padi-advanced-open-water.jpg',
     imageAlt: 'PADI Advanced Open Water deep and wreck dive training',
-    meta: ['⏱ 2–3 Days', '📜 Max Depth 30m', '🚤 5 Adventure Dives'],
+    meta: [
+      { icon: 'duration', label: '2–3 Days' },
+      { icon: 'depth', label: 'Max Depth 30m' },
+      { icon: 'boat', label: '5 Adventure Dives' },
+    ],
     perks: [
       'Deep Dive & Underwater Navigation training included',
       'Choose 3 electives: Cavern diving, Nitrox dive, Peak Buoyancy, etc.',
@@ -129,7 +157,11 @@ export const experiences: ExperienceItem[] = [
     badge: { label: 'Safety & Leadership', variant: 'red' },
     image: '/images/activities/activity-padi-rescue-diver.jpg',
     imageAlt: 'PADI Rescue Diver safety and emergency management training',
-    meta: ['⏱ 3 Days', '🛡 Rescue Scenarios', '👥 Challenging & Fun'],
+    meta: [
+      { icon: 'duration', label: '3 Days' },
+      { icon: 'safety', label: 'Rescue Scenarios' },
+      { icon: 'group', label: 'Challenging & Fun' },
+    ],
     perks: [
       'Learn accident prevention, diver stress & emergency management',
       'Hands-on in-water rescue training and realistic scenario practice',
@@ -145,7 +177,11 @@ export const experiences: ExperienceItem[] = [
     badge: { label: 'Stay Down Longer', variant: 'green' },
     image: '/images/activities/activity-padi-nitrox.jpg',
     imageAlt: 'PADI Enriched Air Nitrox cylinder analysis and specialty diving',
-    meta: ['⏱ 1/2 Day', '⚡ Extended Bottom Time', '📜 Specialty'],
+    meta: [
+      { icon: 'duration', label: '1/2 Day' },
+      { icon: 'bottom-time', label: 'Extended Bottom Time' },
+      { icon: 'certification', label: 'Specialty' },
+    ],
     perks: [
       '1 Boat dive',
       'Learn oxygen analyzer use, gas limits & dive computer setup',

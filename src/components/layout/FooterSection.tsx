@@ -1,3 +1,5 @@
+import { Car, Clock, Lock, MapPin, Phone } from 'lucide-react';
+import { WhatsAppLogo } from '@/components/common/Icons';
 import { PaymentIcons } from '@/components/common/PaymentIcons';
 import { siteConfig } from '@/data/siteConfig';
 
@@ -9,7 +11,8 @@ export function FooterSection() {
       <div className="section-container">
         <div className="security-strip">
           <span className="security-strip-text">
-            🔒 100% Secure Checkout • 256-bit SSL Encrypted • Instant Confirmation
+            <Lock size={15} aria-hidden="true" />
+            100% Secure Checkout • 256-bit SSL Encrypted • Instant Confirmation
           </span>
           <PaymentIcons />
         </div>
@@ -26,7 +29,7 @@ export function FooterSection() {
             <div className="loc-details-list">
               <div className="loc-item">
                 <div className="loc-icon-bubble" aria-hidden="true">
-                  📍
+                  <MapPin size={20} />
                 </div>
                 <div className="loc-text">
                   <h4>Address &amp; Base</h4>
@@ -40,7 +43,7 @@ export function FooterSection() {
 
               <div className="loc-item">
                 <div className="loc-icon-bubble" aria-hidden="true">
-                  🕒
+                  <Clock size={20} />
                 </div>
                 <div className="loc-text">
                   <h4>Season &amp; Working Hours</h4>
@@ -54,7 +57,7 @@ export function FooterSection() {
 
               <div className="loc-item">
                 <div className="loc-icon-bubble" aria-hidden="true">
-                  📞
+                  <Phone size={20} />
                 </div>
                 <div className="loc-text">
                   <h4>Phone &amp; WhatsApp</h4>
@@ -71,7 +74,10 @@ export function FooterSection() {
             </div>
 
             <div className="parking-notice">
-              <strong>🚗 Parking Advice:</strong> {siteConfig.parkingNotice}
+              <strong>
+                <Car size={16} aria-hidden="true" />
+                Parking Advice:
+              </strong> {siteConfig.parkingNotice}
             </div>
           </div>
 
@@ -92,10 +98,12 @@ export function FooterSection() {
                 rel="noopener noreferrer"
                 className="btn-contact-action btn-wa-action"
               >
-                <span>💬</span> Chat on WhatsApp
+                <WhatsAppLogo size={18} />
+                Chat on WhatsApp
               </a>
               <a href={siteConfig.contact.phoneHref} className="btn-contact-action btn-call-action">
-                <span>📞</span> Call Our Base
+                <Phone size={17} aria-hidden="true" />
+                Call Our Base
               </a>
             </div>
           </div>

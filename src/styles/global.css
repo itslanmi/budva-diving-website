@@ -468,6 +468,9 @@ button {
   text-transform: uppercase;
   letter-spacing: 0.6px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
 }
 
 .badge-orange {
@@ -506,6 +509,17 @@ button {
   margin-bottom: 12px;
 }
 
+.card-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.card-meta svg {
+  color: var(--color-teal);
+  flex-shrink: 0;
+}
+
 .card-title {
   color: var(--color-navy);
   font-size: 19px;
@@ -531,12 +545,10 @@ button {
   gap: 8px;
 }
 
-.card-perks li::before {
-  content: '✓';
+.card-perks li svg {
   color: var(--color-turquoise);
-  font-weight: 900;
-  font-size: 14px;
   flex-shrink: 0;
+  margin-top: 1px;
 }
 
 .card-note {
@@ -548,6 +560,14 @@ button {
   border-left: 3px solid var(--color-turquoise);
   padding: 8px 10px;
   border-radius: 0 6px 6px 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+}
+
+.card-note svg {
+  flex-shrink: 0;
+  margin-top: 1px;
 }
 
 .card-footer {
@@ -612,6 +632,9 @@ button {
   background: none;
   border: none;
   padding: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
 }
 
 .details-link:hover {
@@ -745,8 +768,8 @@ button {
 
 .trust-stars {
   color: var(--color-amber);
-  font-size: 16px;
-  letter-spacing: 2px;
+  display: inline-flex;
+  gap: 2px;
 }
 
 .trust-text {
@@ -796,7 +819,8 @@ button {
 
 .review-stars {
   color: var(--color-amber);
-  font-size: 13px;
+  display: flex;
+  gap: 2px;
   margin-bottom: 14px;
 }
 
@@ -931,7 +955,9 @@ button {
   border-radius: 4px;
   font-size: 11px;
   font-weight: 700;
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   width: fit-content;
   letter-spacing: 0.5px;
   backdrop-filter: blur(4px);
@@ -1097,6 +1123,14 @@ button {
   font-size: 13.5px;
   font-weight: 600;
   color: var(--color-slate-300);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.security-strip-text svg {
+  color: var(--color-turquoise);
+  flex-shrink: 0;
 }
 
 .payment-icons-row {
@@ -1226,6 +1260,10 @@ button {
 
 .parking-notice strong {
   color: var(--color-coral);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  vertical-align: bottom;
 }
 
 .map-card-wrapper {
@@ -1409,10 +1447,11 @@ button {
   background: none;
   border: none;
   color: var(--color-slate-400);
-  font-size: 26px;
   cursor: pointer;
-  line-height: 1;
-  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
   transition: color 0.15s ease;
 }
 
@@ -1473,6 +1512,11 @@ button {
   margin: 20px 0;
 }
 
+.trekksoft-secure-note svg {
+  color: var(--color-teal);
+  flex-shrink: 0;
+}
+
 .modal-feedback-banner {
   background: rgba(0, 210, 180, 0.12);
   border: 1px solid rgba(0, 210, 180, 0.35);
@@ -1484,7 +1528,10 @@ button {
 }
 
 .btn-modal-checkout {
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
   width: 100%;
   background-color: var(--color-coral);
   color: var(--color-white);

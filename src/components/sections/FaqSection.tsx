@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { FileText } from 'lucide-react';
 import { faqItems } from '@/data/faq';
 import { siteConfig } from '@/data/siteConfig';
 
@@ -55,7 +56,8 @@ export function FaqSection() {
                         rel="noopener noreferrer"
                         className="btn-inline-pdf"
                       >
-                        📄 Medical Questionnaire (PDF)
+                        <FileText size={16} aria-hidden="true" />
+                        Medical Questionnaire (PDF)
                       </a>
                     )}
                   </div>

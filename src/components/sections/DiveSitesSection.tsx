@@ -1,3 +1,4 @@
+import { ArrowDownToLine } from 'lucide-react';
 import { Carousel } from '@/components/common/Carousel';
 import { diveSites } from '@/data/diveSites';
 
@@ -25,7 +26,10 @@ export function DiveSitesSection() {
               />
               <div className="site-overlay" />
               <div className="site-badges">
-                <span className="depth-badge">⇂ {site.depthRange}</span>
+                <span className="depth-badge">
+                  <ArrowDownToLine size={12} aria-hidden="true" />
+                  {site.depthRange}
+                </span>
                 {site.badges.map((badge) => (
                   <span key={badge.label} className={`licence-badge badge-${badge.variant}`}>
                     {badge.label}
