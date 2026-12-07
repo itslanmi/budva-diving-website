@@ -1,3 +1,4 @@
+import { Carousel } from '@/components/common/Carousel';
 import { PillarIcon } from '@/components/common/Icons';
 import { ReviewsSection } from '@/components/sections/ReviewsSection';
 import { trustPillars } from '@/data/trustPillars';
@@ -15,7 +16,7 @@ export function WhyUsSection() {
           </p>
         </div>
 
-        <div className="pillars-grid">
+        <Carousel className="pillars-grid" label="Why dive with us" tone="dark">
           {trustPillars.map((pillar) => (
             <div key={pillar.id} className="pillar-card">
               <div className="pillar-icon-box">
@@ -25,7 +26,7 @@ export function WhyUsSection() {
               <p className="pillar-desc">{pillar.description}</p>
             </div>
           ))}
-        </div>
+        </Carousel>
 
         <ReviewsSection />
       </div>
