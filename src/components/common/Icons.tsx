@@ -1,62 +1,81 @@
+import {
+  ArrowDownToLine,
+  Award,
+  CalendarClock,
+  Clock,
+  Leaf,
+  ShieldCheck,
+  Ship,
+  Star,
+  Trophy,
+  Users,
+  Zap,
+  type LucideIcon,
+  type LucideProps,
+} from 'lucide-react';
 import type { TrustPillarIcon } from '@/data/trustPillars';
+import type { ExperienceMetaIcon } from '@/types/experience';
 
+/** Line icons come from Lucide (https://lucide.dev, ISC licence). */
+const pillarIcons: Record<TrustPillarIcon, LucideIcon> = {
+  heritage: Trophy,
+  padi: Star,
+  dan: ShieldCheck,
+  eco: Leaf,
+  groups: Users,
+  boat: Ship,
+};
+
+const experienceMetaIcons: Record<ExperienceMetaIcon, LucideIcon> = {
+  duration: Clock,
+  schedule: CalendarClock,
+  boat: Ship,
+  group: Users,
+  depth: ArrowDownToLine,
+  certification: Award,
+  safety: ShieldCheck,
+  'bottom-time': Zap,
+};
+
+/** Decorative icon: the text next to it already carries the meaning. */
 export function PillarIcon({ name }: { name: TrustPillarIcon }) {
-  switch (name) {
-    case 'heritage':
-      return (
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
-          <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
-          <path d="M4 22h16" />
-          <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
-          <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
-          <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
-        </svg>
-      );
-    case 'padi':
-      return (
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-        </svg>
-      );
-    case 'dan':
-      return (
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-          <path d="m9 12 2 2 4-4" />
-        </svg>
-      );
-    case 'eco':
-      return (
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
-          <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
-        </svg>
-      );
-    case 'groups':
-      return (
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-          <circle cx="9" cy="7" r="4" />
-          <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
-          <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-        </svg>
-      );
-    case 'boat':
-      return (
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="M2 20a2.4 2.4 0 0 0 2 1 2.4 2.4 0 0 0 2-1 2.4 2.4 0 0 1 2-1 2.4 2.4 0 0 1 2 1 2.4 2.4 0 0 0 2 1 2.4 2.4 0 0 0 2-1 2.4 2.4 0 0 1 2-1 2.4 2.4 0 0 1 2 1 2.4 2.4 0 0 0 2 1 2.4 2.4 0 0 0 2-1" />
-          <path d="M4 18 3 12h18l-1 6" />
-          <path d="M12 12V4l5 4-5 4" />
-        </svg>
-      );
-  }
+  const Icon = pillarIcons[name];
+  return <Icon size={24} aria-hidden="true" />;
 }
 
-export function WhatsAppIcon() {
+export function ExperienceMetaIconView({ name }: { name: ExperienceMetaIcon }) {
+  const Icon = experienceMetaIcons[name];
+  return <Icon size={15} aria-hidden="true" />;
+}
+
+/** Row of filled stars. The parent element provides the accessible "x out of 5" label. */
+export function StarRating({ count, size = 14 }: { count: number; size?: number }) {
+  const stars = Math.max(1, Math.min(5, Math.round(count)));
   return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.196 8.196 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24m4.52 11.58c-.19-.09-1.11-.55-1.28-.61-.17-.07-.29-.09-.41.09-.12.18-.47.61-.58.73-.11.12-.22.14-.4.05-.19-.09-.79-.29-1.51-.93-.56-.5-.94-1.11-1.05-1.3-.11-.19-.01-.29.08-.38.08-.08.19-.22.28-.33.09-.11.12-.19.18-.31.06-.12.03-.24-.01-.33-.05-.09-.41-1-.57-1.37-.15-.36-.31-.31-.41-.31-.11 0-.23-.01-.36-.01-.12 0-.33.05-.5.23-.17.18-.66.65-.66 1.58s.68 1.83.77 1.96c.09.12 1.33 2.04 3.23 2.86.45.2.8.32 1.08.4.46.15.87.13 1.2.08.37-.06 1.11-.45 1.27-.89.16-.44.16-.81.11-.89-.04-.08-.16-.13-.35-.22Z" />
+    <>
+      {Array.from({ length: stars }, (_, index) => (
+        <Star key={index} size={size} fill="currentColor" strokeWidth={0} aria-hidden="true" />
+      ))}
+    </>
+  );
+}
+
+/**
+ * Official WhatsApp glyph from Simple Icons (https://simpleicons.org, CC0 1.0).
+ * Lucide deliberately ships no brand logos, and WhatsApp's brand rules require the
+ * unmodified mark.
+ */
+export function WhatsAppLogo({ size = 18 }: Pick<LucideProps, 'size'>) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
     </svg>
   );
 }

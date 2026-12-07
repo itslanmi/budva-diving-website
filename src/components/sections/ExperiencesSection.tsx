@@ -1,4 +1,7 @@
 import { useMemo } from 'react';
+import { Check, ChevronRight, Lightbulb, Star } from 'lucide-react';
+import { Carousel } from '@/components/common/Carousel';
+import { ExperienceMetaIconView } from '@/components/common/Icons';
 import { experienceFilters, experiences } from '@/data/experiences';
 import type { BookingSelection } from '@/types/booking';
 import type { ExperienceFilter } from '@/types/experience';
@@ -47,7 +50,7 @@ export function ExperiencesSection({
           ))}
         </div>
 
-        <div className="cards-grid">
+        <Carousel className="cards-grid" label="Diving experiences" resetKey={activeFilter}>
           {filteredExperiences.map((item) => {
             const handleBookClick = () => {
               onSelectExperience({
@@ -62,6 +65,9 @@ export function ExperiencesSection({
               <article key={item.id} className="activity-card">
                 <div className="card-img-wrapper">
                   <span className={`card-badge badge-${item.badge.variant}`}>
+                    {item.badge.starred && (
+                      <Star size={12} fill="currentColor" strokeWidth={0} aria-hidden="true" />
+                    )}
                     {item.badge.label}
                   </span>
                   <img
@@ -78,7 +84,10 @@ export function ExperiencesSection({
                 <div className="card-body">
                   <div className="card-meta">
                     {item.meta.map((metaItem) => (
-                      <span key={metaItem}>{metaItem}</span>
+                      <span key={metaItem.label}>
+                        <ExperienceMetaIconView name={metaItem.icon} />
+                        {metaItem.label}
+                      </span>
                     ))}
                   </div>
 
@@ -86,11 +95,19 @@ export function ExperiencesSection({
 
                   <ul className="card-perks">
                     {item.perks.map((perk) => (
-                      <li key={perk}>{perk}</li>
+                      <li key={perk}>
+                        <Check size={16} strokeWidth={3} aria-hidden="true" />
+                        {perk}
+                      </li>
                     ))}
                   </ul>
 
-                  {item.note && <p className="card-note">{item.note}</p>}
+                  {item.note && (
+                    <p className="card-note">
+                      <Lightbulb size={15} aria-hidden="true" />
+                      {item.note}
+                    </p>
+                  )}
 
                   <div className="card-footer">
                     <div className="card-price">
@@ -111,7 +128,8 @@ export function ExperiencesSection({
                         className="details-link"
                         onClick={handleBookClick}
                       >
-                        More details &amp; schedule ›
+                        More details &amp; schedule
+                        <ChevronRight size={13} aria-hidden="true" />
                       </button>
                     </div>
                   </div>
@@ -119,7 +137,7 @@ export function ExperiencesSection({
               </article>
             );
           })}
-        </div>
+        </Carousel>
       </div>
     </section>
   );

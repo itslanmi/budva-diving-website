@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { ChevronRight, Lock, ShieldCheck, X } from 'lucide-react';
 import { buildTrekksoftCheckout } from '@/services/bookingService';
 import type { BookingFormState, BookingSelection } from '@/types/booking';
 
@@ -62,14 +63,17 @@ export function BookingModal({ selection, onClose }: BookingModalProps) {
     >
       <div className="modal-window">
         <div className="modal-header">
-          <h3 id="booking-modal-title">🔒 TrekkSoft Secure Booking</h3>
+          <h3 id="booking-modal-title">
+            <Lock size={17} aria-hidden="true" />
+            TrekkSoft Secure Booking
+          </h3>
           <button
             type="button"
             className="btn-modal-close"
             onClick={onClose}
             aria-label="Close booking dialog"
           >
-            &times;
+            <X size={22} aria-hidden="true" />
           </button>
         </div>
 
@@ -119,7 +123,7 @@ export function BookingModal({ selection, onClose }: BookingModalProps) {
           </div>
 
           <div className="trekksoft-secure-note">
-            <span>🛡️</span>
+            <ShieldCheck size={20} aria-hidden="true" />
             <span>
               Free cancellation up to 24 hours before trip. Instant TrekkSoft confirmation voucher
               via email.
@@ -129,7 +133,8 @@ export function BookingModal({ selection, onClose }: BookingModalProps) {
           {feedbackMessage && <div className="modal-feedback-banner">{feedbackMessage}</div>}
 
           <button type="button" className="btn-modal-checkout" onClick={handleCheckout}>
-            Continue to TrekkSoft Payment ›
+            Continue to TrekkSoft Payment
+            <ChevronRight size={18} aria-hidden="true" />
           </button>
         </div>
       </div>
