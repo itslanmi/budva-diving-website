@@ -1631,20 +1631,35 @@ button {
   border-radius: var(--radius-pill);
 }
 
+/* Loop copies exist only for the phone swipe row; Carousel.tsx also drops them once the grid stops scrolling */
+@media (min-width: 681px) {
+  .carousel-copy {
+    display: none;
+  }
+}
+
 @media (max-width: 680px) {
+  .carousel {
+    /* cqw units below are relative to the carousel's width (the content column) */
+    container-type: inline-size;
+    --carousel-slide: 80cqw;
+    --carousel-bleed: 20px;
+  }
+
   .carousel-track {
     grid-template-columns: none;
     grid-auto-flow: column;
-    grid-auto-columns: 84%;
+    grid-auto-columns: var(--carousel-slide);
     gap: 14px;
     overflow-x: auto;
     overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory;
-    scroll-padding-inline: 20px;
-    /* Bleed to the screen edges so the next card peeks in from the side */
-    margin-inline: -20px;
-    /* Top/bottom room so card shadows and the hover lift are not clipped */
-    padding: 8px 20px 14px;
+    /* Bleed to the screen edges so the neighbouring cards peek in from both sides */
+    margin-inline: calc(-1 * var(--carousel-bleed));
+    /* Side padding lets the first and last card sit in the middle too;
+       top/bottom room keeps card shadows and the hover lift from being clipped */
+    padding-block: 8px 14px;
+    padding-inline: calc(50cqw + var(--carousel-bleed) - var(--carousel-slide) / 2);
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
   }
@@ -1654,7 +1669,18 @@ button {
   }
 
   .carousel-track > * {
-    scroll-snap-align: start;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+    transition:
+      opacity 0.35s ease,
+      scale 0.35s ease;
+  }
+
+  /* The card in the middle is the selected one; the side cards step back */
+  .carousel-track.is-scrollable > :not([data-active]) {
+    opacity: 0.5;
+    scale: 0.92;
+    cursor: pointer;
   }
 
   .carousel-track:focus-visible {
@@ -1663,8 +1689,8 @@ button {
   }
 
   /* Dive-site cards are tall (4:5), so show them a bit narrower */
-  .sites-grid.carousel-track {
-    grid-auto-columns: 72%;
+  .carousel:has(> .sites-grid) {
+    --carousel-slide: 70cqw;
   }
 
   /* Spacing before the reviews block moves from the grid to below its dots */
@@ -1676,23 +1702,19 @@ button {
     margin-bottom: 56px;
   }
 
-  /* One-time "you can swipe" nudge, triggered from Carousel.tsx */
+  /* One-time gentle "you can swipe" drift, triggered from Carousel.tsx */
   .carousel-track.is-hinting > * {
-    animation: carouselNudge 1.2s ease-in-out;
+    animation: carouselNudge 1.4s cubic-bezier(0.45, 0, 0.25, 1);
   }
 }
 
 @keyframes carouselNudge {
   0%,
-  55%,
   100% {
-    transform: translateX(0);
+    translate: 0;
   }
-  30% {
-    transform: translateX(-56px);
-  }
-  75% {
-    transform: translateX(-16px);
+  45% {
+    translate: -18px 0;
   }
 }
 
