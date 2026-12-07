@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { faqItems } from '@/data/faq';
+import { siteConfig } from '@/data/siteConfig';
 
 export function FaqSection() {
   const [openId, setOpenId] = useState<string | null>(faqItems[0]?.id ?? null);
@@ -49,12 +50,12 @@ export function FaqSection() {
 
                     {item.ctaType === 'medical-pdf' && (
                       <a
-                        href="https://www.padi.com/sites/default/files/documents/2020-08/10346E_Diver_Medical_Form.pdf"
+                        href={siteConfig.medicalQuestionnaireUrl}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="btn-inline-pdf"
                       >
-                        📄 Diver Medical Questionnaire (PDF)
+                        📄 Medical Questionnaire (PDF)
                       </a>
                     )}
                   </div>

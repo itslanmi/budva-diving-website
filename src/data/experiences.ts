@@ -1,7 +1,7 @@
 import type { ExperienceFilter, ExperienceItem } from '@/types/experience';
 
 export const experienceFilters: { id: ExperienceFilter; label: string }[] = [
-  { id: 'all', label: 'All Experiences' },
+  { id: 'all', label: 'All' },
   { id: 'beginners', label: 'Beginners' },
   { id: 'certified', label: 'Certified Divers' },
   { id: 'snorkeling', label: 'Snorkeling' },
@@ -19,7 +19,7 @@ export const experiences: ExperienceItem[] = [
     meta: ['⏱ 3 – 3.5 Hours', '🚤 Boat Trip', '🕒 08:15 & 14:15 Daily'],
     perks: [
       'No prior diving experience or license required',
-      'Complete premium scuba gear & wetsuit included',
+      'Complete scuba gear & wetsuit included',
       'Dedicated 1-on-1 supervision by certified PADI Instructor',
     ],
     priceEur: 70,
@@ -32,7 +32,7 @@ export const experiences: ExperienceItem[] = [
     badge: { label: 'Family Friendly', variant: 'green' },
     image: '/images/activities/activity-snorkeling-safari.jpg',
     imageAlt: 'Snorkeling boat trip around crystal-clear Adriatic bays in Budva',
-    meta: ['⏱ 3.5 – 4 Hours', '🚤 Scenic Cruise', '🕒 08:30 Daily'],
+    meta: ['⏱ 3.5 – 4 Hours', '🚤 Scenic Cruise', '🕒 08:30'],
     perks: [
       'Explore crystal-clear coves around St. Nikola & Budva coast',
       'High-end mask, snorkel, fins & safety flotation vest provided',
@@ -48,7 +48,7 @@ export const experiences: ExperienceItem[] = [
     badge: { label: 'Certified Only', variant: 'blue' },
     image: '/images/activities/activity-double-dive-boat-trip.jpg',
     imageAlt: 'Certified divers descending from our custom dive boat in Montenegro',
-    meta: ['⏱ 3.5 – 4 Hours', '🚤 2 Boat Dives', '🕒 08:15 Daily'],
+    meta: ['⏱ 3.5 – 4 Hours', '🚤 2 Boat Dives', '🕒 08:15'],
     perks: [
       "Guided boat dives at Budva's premier reef & wreck sites",
       '12L/15L tanks, weights & professional PADI dive guide',
@@ -65,7 +65,7 @@ export const experiences: ExperienceItem[] = [
     badge: { label: 'Confidence Booster', variant: 'teal' },
     image: '/images/activities/activity-refresher-dive.jpg',
     imageAlt: 'PADI ReActivate scuba refresher dive with an instructor',
-    meta: ['⏱ 4 Hours', '🚤 Boat Trip', '👥 Refresh Your Skills'],
+    meta: ['⏱ 4 Hours', '🚤 Boat', '👥 Refresh Your Skills'],
     perks: [
       'Ideal if you haven’t dived in the past 12+ months',
       'Quick dive theory review & essential safety skill practice',
@@ -100,8 +100,8 @@ export const experiences: ExperienceItem[] = [
     meta: ['⏱ 3 Days', '📜 Max Depth 18m', '🚤 5 Open Water Dives'],
     perks: [
       'Worldwide certification to dive independently with a buddy',
-      'Confined water skill training + 4 spectacular boat dives',
-      'Digital materials, certification fee & full gear included',
+      'Confined water skill training + 4 boat dives',
+      'Digital materials, certification fee & full gear',
     ],
     priceEur: 430,
     trekksoftItemId: 'padi-open-water',
@@ -116,8 +116,8 @@ export const experiences: ExperienceItem[] = [
     meta: ['⏱ 2–3 Days', '📜 Max Depth 30m', '🚤 5 Adventure Dives'],
     perks: [
       'Deep Dive & Underwater Navigation training included',
-      'Choose 3 electives: Cavern diving, Nitrox, Peak Buoyancy & more',
-      'Unlock deeper, iconic dive sites and historic wrecks globally',
+      'Choose 3 electives: Cavern diving, Nitrox dive, Peak Buoyancy, etc.',
+      'Unlock deeper, iconic dive sites and wrecks globally',
     ],
     priceEur: 400,
     trekksoftItemId: 'padi-advanced-open-water',
@@ -147,7 +147,7 @@ export const experiences: ExperienceItem[] = [
     imageAlt: 'PADI Enriched Air Nitrox cylinder analysis and specialty diving',
     meta: ['⏱ 1/2 Day', '⚡ Extended Bottom Time', '📜 Specialty'],
     perks: [
-      '1 guided boat dive included',
+      '1 Boat dive',
       'Learn oxygen analyzer use, gas limits & dive computer setup',
       'Enjoy longer no-decompression dive times on deeper wrecks',
     ],

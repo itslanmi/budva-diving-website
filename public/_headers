@@ -1,0 +1,5 @@
+# Long-term caching for static hosts that read this file (Netlify, Cloudflare Pages).
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+/images/*
+  Cache-Control: public, max-age=2592000

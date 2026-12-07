@@ -20,12 +20,12 @@ budva-diving-website/
 ├── api/
 │   └── reviews.ts                 # Serverless Google Places API proxy template
 ├── public/
-│   ├── images/
-│   │   ├── activities/            # Web-optimized activity & PADI course photos
-│   │   ├── brand/                 # Budva Diving Center logo & PADI 5-Star badge
-│   │   └── dive-sites/            # Web-optimized Budva dive site photos
-│   └── video/
-│       └── ocean-hero.mp4         # Hero section background loop video
+│   ├── _headers                   # Cache rules (Netlify / Cloudflare Pages)
+│   └── images/
+│       ├── hero/                  # Hero background (1920 desktop + 900 mobile)
+│       ├── activities/            # Web-optimized activity & PADI course photos
+│       ├── brand/                 # Budva Diving Center logo & PADI 5-Star badge
+│       └── dive-sites/            # Web-optimized Budva dive site photos
 ├── src/
 │   ├── components/
 │   │   ├── common/                # BookingModal, FloatingWhatsApp, Icons
@@ -43,6 +43,35 @@ budva-diving-website/
 ├── tsconfig.json
 └── vite.config.ts
 ```
+
+## Editing content (no code knowledge needed)
+
+| To change… | Edit this file |
+| --- | --- |
+| Phone, WhatsApp, email, address, hours, parking, map, hero image | `src/data/siteConfig.ts` (values marked `TODO` are placeholders to confirm) |
+| Activity cards (text, price, badge, image, tabs) | `src/data/experiences.ts` |
+| Dive sites (name, depth, license badges, image) | `src/data/diveSites.ts` |
+| "Why Us" pillars | `src/data/trustPillars.ts` |
+| FAQ | `src/data/faq.ts` |
+| Reviews shown on the page | `src/data/fallbackReviews.ts` (currently sample text — replace with real reviews) |
+| Colors, fonts, radius | `src/styles/tokens.css` |
+
+Images: put web-sized JPGs (about 1200 px wide, under 200 KB) in `public/images/...` and reference them as `/images/...`.
+
+## Hosting
+
+`npm run build` creates a static `dist/` folder. Upload it to any static host (Netlify, Cloudflare Pages, Vercel, GitHub Pages, or plain cPanel/FTP). The site expects to live at the domain root (e.g. `https://book.budvadiving.com/`), not in a sub-folder.
+
+## Hero video (optional)
+
+The hero uses a light image by default so the page loads fast. The original 13 MB video is intentionally not used. To add a video:
+
+- 1280×720 (720p), H.264 MP4, no audio track, 8–15 s seamless loop, 24–30 fps
+- Target **1.5–3 MB** (about 1.5 Mbps); optionally also a WebM/AV1 version under 1.5 MB
+- Example: `ffmpeg -i in.mp4 -vf scale=1280:-2 -an -c:v libx264 -crf 28 -preset slow -movflags +faststart hero.mp4`
+- Put it in `public/video/hero.mp4` and set `VITE_HERO_VIDEO_URL=/video/hero.mp4`
+
+It is only loaded on desktop-size screens, never in data-saver mode or with reduced-motion settings; phones keep the image.
 
 ## Getting Started
 
@@ -73,7 +102,7 @@ To enable live Google Reviews later (without exposing your API key in the browse
 
 ## Connecting TrekkSoft Live Checkout (Optional)
 
-Set `VITE_TREKKSOFT_MERCHANT_URL` in `.env` to redirect modal submissions directly to your live TrekkSoft checkout gateway.
+Set `VITE_TREKKSOFT_MERCHANT_URL` in `.env` to redirect modal submissions directly to your live TrekkSoft checkout gateway. Each card's `trekksoftItemId` (in `src/data/experiences.ts`) must match the real TrekkSoft product ID. Until the URL is set the modal shows a preview message.
 
 ## Author & License
 

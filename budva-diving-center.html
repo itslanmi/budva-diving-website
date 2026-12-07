@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Official booking platform of Budva Diving Center (Est. 1994). PADI 5-Star Dive Center offering guided boat dives, snorkeling safaris, and PADI courses in Budva, Montenegro.">
+  <title>Budva Diving Center | Official Booking Platform (DIVE IN MONTENEGRO)</title>
+  <link rel="icon" type="image/png" href="public/images/brand/budva-diving-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* =====================================================================
+       TOKENS & RESET
+       ===================================================================== */
+    :root {
+      --navy:        #0B192C;
+      --navy-dark:   #0B132B;
+      --footer-dark: #050B14;
+      --coral:       #FF6B35;
+      --coral-h:     #E85A24;
+      --turquoise:   #00D2B4;
+      --sky:         #0284C7;
+      --sky-dark:    #0369A1;
+      --emerald:     #10B981;
+      --teal:        #0D9488;
+      --rose:        #E11D48;
+      --amber:       #FBBF24;
+      --wa:          #25D366;
+      --wa-h:        #1EBE5D;
+      --s50:  #F8FAFC; --s100:#F1F5F9; --s200:#E2E8F0;
+      --s300: #CBD5E1; --s400:#94A3B8; --s500:#64748B; --s600:#475569;
+      --white:#FFFFFF;
+      --heading:'Montserrat','Inter',system-ui,sans-serif;
+      --body:'Inter',system-ui,-apple-system,sans-serif;
+      --r-btn:8px; --r-card:12px; --r-pill:9999px;
+      --shadow-card:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.06);
+      --max:1240px; --faq-max:860px; --hdr:70px;
+    }
+    *,*::before,*::after{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:var(--body);color:var(--navy);background:var(--s50);line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+    h1,h2,h3,h4{font-family:var(--heading)}
+    img{max-width:100%}
+    button{font-family:inherit;cursor:pointer}
+    a{text-decoration:none}
+
+    /* =====================================================================
+       SHARED LAYOUT
+       ===================================================================== */
+    .container{max-width:var(--max);margin:0 auto}
+    .section-header{text-align:center;margin-bottom:44px}
+    .section-title{color:var(--navy);font-size:clamp(28px,4vw,38px);font-weight:800;margin:0 0 12px;letter-spacing:-.5px}
+    .section-sub{color:var(--s500);font-size:16.5px;max-width:660px;margin:0 auto;line-height:1.5}
+
+    /* =====================================================================
+       1. TOP TRUST BAR
+       ===================================================================== */
+    .top-bar{background:var(--navy-dark);color:var(--s200);text-align:center;padding:7px 16px;font-size:12px;font-weight:500;min-height:32px;display:flex;align-items:center;justify-content:center;letter-spacing:.2px}
+    .top-bar a{color:var(--white);text-decoration:underline;text-underline-offset:3px;font-weight:600;transition:color .2s}
+    .top-bar a:hover{color:var(--turquoise)}
+    @media(max-width:600px){.top-bar{font-size:10.5px;padding:6px 8px}}
+
+    /* =====================================================================
+       2. HEADER
+       ===================================================================== */
+    .main-header{position:sticky;top:0;width:100%;height:var(--hdr);background:rgba(11,25,44,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);z-index:1000;transition:background .3s,height .3s,box-shadow .3s;border-bottom:1px solid rgba(255,255,255,.08)}
+    .main-header.scrolled{background:var(--navy);height:64px;box-shadow:0 4px 20px rgba(0,0,0,.3)}
+    .hdr-inner{max-width:var(--max);margin:0 auto;height:100%;display:flex;align-items:center;justify-content:space-between;padding:0 20px;gap:16px}
+    .brand{color:var(--white);font-family:var(--heading);font-weight:800;font-size:17px;letter-spacing:.6px;display:flex;align-items:center;gap:10px;flex-shrink:0}
+    .brand img{width:36px;height:36px;border-radius:50%;object-fit:cover}
+    .nav-links{display:flex;align-items:center}
+    .nav-links a{color:var(--white);font-size:13px;font-weight:600;margin:0 13px;text-transform:uppercase;letter-spacing:.6px;transition:color .2s}
+    .nav-links a:hover{color:var(--coral)}
+    .hdr-actions{display:flex;align-items:center;gap:10px}
+    .btn-book-nav{background:var(--coral);color:var(--white);padding:10px 22px;font-size:13.5px;font-weight:700;border-radius:var(--r-btn);letter-spacing:.6px;transition:background .2s,transform .1s;border:none;white-space:nowrap}
+    .btn-book-nav:hover{background:var(--coral-h);transform:translateY(-1px)}
+    .mobile-toggle{display:none;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:var(--white);border-radius:var(--r-btn);width:40px;height:40px;align-items:center;justify-content:center}
+    .mobile-drawer{display:none;background:var(--navy);border-bottom:1px solid rgba(255,255,255,.1);padding:12px 20px 18px}
+    .mobile-drawer.open{display:flex;flex-direction:column;gap:6px}
+    .mobile-drawer a{color:var(--white);font-weight:600;font-size:14px;padding:10px 4px;border-bottom:1px solid rgba(255,255,255,.06);text-transform:uppercase;letter-spacing:.5px}
+    .mobile-drawer a:last-child{border-bottom:none}
+    @media(max-width:920px){.nav-links{display:none}.mobile-toggle{display:inline-flex}.brand{font-size:15px}.btn-book-nav{padding:9px 15px;font-size:12px}}
+
+    /* =====================================================================
+       3. HERO
+       ===================================================================== */
+    .hero{position:relative;width:100%;height:85vh;min-height:540px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:var(--navy)}
+    .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+    .hero-overlay{position:absolute;inset:0;background:rgba(10,25,47,.5);z-index:2}
+    .hero-content{position:relative;z-index:3;text-align:center;max-width:880px;padding:0 20px}
+    .hero-pill{display:inline-flex;align-items:center;gap:10px;background:rgba(11,25,44,.65);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(8px);padding:6px 14px;border-radius:var(--r-pill);color:var(--s200);font-size:12.5px;font-weight:600;margin-bottom:20px}
+    .hero-pill img{height:22px;width:auto;border-radius:3px}
+    .hero-title{color:var(--white);font-size:clamp(32px,5.2vw,56px);font-weight:800;line-height:1.15;margin:0 0 16px;text-shadow:0 3px 12px rgba(0,0,0,.55);letter-spacing:-.5px}
+    .hero-sub{color:var(--s200);font-size:clamp(16px,2.3vw,20px);font-weight:500;margin:0 0 34px;text-shadow:0 2px 8px rgba(0,0,0,.45)}
+    .btn-hero{display:inline-block;background:var(--coral);color:var(--white);font-size:15px;font-weight:700;padding:15px 38px;border-radius:var(--r-btn);transition:background .2s,transform .15s,box-shadow .2s;box-shadow:0 6px 22px rgba(255,107,53,.4)}
+    .btn-hero:hover{background:var(--coral-h);transform:translateY(-2px);box-shadow:0 8px 28px rgba(255,107,53,.55)}
+
+    /* =====================================================================
+       4. EXPERIENCES
+       ===================================================================== */
+    .experiences{background:var(--s50);padding:95px 20px 85px}
+    .filter-tabs{display:flex;justify-content:center;gap:10px;margin-bottom:42px;flex-wrap:wrap}
+    .ftab{background:var(--s200);color:var(--s600);border:none;padding:10px 22px;border-radius:var(--r-pill);font-size:14px;font-weight:600;transition:all .2s;white-space:nowrap}
+    .ftab:hover{background:var(--s300);color:var(--navy)}
+    .ftab.active{background:var(--navy);color:var(--white);box-shadow:0 4px 14px rgba(11,25,44,.2)}
+    .cards-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+    @media(max-width:1024px){.cards-grid{grid-template-columns:repeat(2,1fr);gap:24px}}
+    @media(max-width:680px){.cards-grid{grid-template-columns:1fr}.filter-tabs{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;padding-bottom:12px;-webkit-overflow-scrolling:touch;scrollbar-width:none}.filter-tabs::-webkit-scrollbar{display:none}}
+
+    .activity-card{background:var(--white);border-radius:var(--r-card);overflow:hidden;box-shadow:var(--shadow-card);border:1px solid var(--s200);display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+    .activity-card:hover{transform:translateY(-5px);box-shadow:0 14px 30px rgba(0,0,0,.09)}
+    .activity-card[data-hidden="true"]{display:none}
+    .card-img-wrap{position:relative;height:220px;background:var(--navy);overflow:hidden}
+    .card-img-wrap img{width:100%;height:100%;object-fit:cover;display:block}
+    .card-badge{position:absolute;top:14px;left:14px;padding:5px 12px;border-radius:6px;font-size:11px;font-weight:700;color:var(--white);text-transform:uppercase;letter-spacing:.6px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+    .bg-orange{background:var(--coral)} .bg-blue{background:var(--sky)} .bg-green{background:var(--emerald)} .bg-teal{background:var(--teal)} .bg-grey{background:var(--s600)} .bg-red{background:var(--rose)}
+    .card-body{padding:24px;display:flex;flex-direction:column;flex-grow:1}
+    .card-meta{display:flex;flex-wrap:wrap;gap:12px;color:var(--s500);font-size:12.5px;font-weight:600;margin-bottom:12px}
+    .card-title{color:var(--navy);font-size:19px;font-weight:700;margin:0 0 14px;line-height:1.35}
+    .card-perks{list-style:none;padding:0;margin:0 0 16px;display:flex;flex-direction:column;gap:8px}
+    .card-perks li{font-size:13.5px;color:var(--s600);display:flex;align-items:flex-start;gap:8px}
+    .card-perks li::before{content:'✓';color:var(--turquoise);font-weight:900;font-size:14px;flex-shrink:0}
+    .card-note{margin:0 0 18px;font-size:12.5px;font-style:italic;color:var(--sky-dark);background:var(--s50);border-left:3px solid var(--turquoise);padding:8px 10px;border-radius:0 6px 6px 0}
+    .card-footer{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;padding-top:18px;border-top:1px solid var(--s100)}
+    .card-price{display:flex;flex-direction:column}
+    .price-label{font-size:11px;color:var(--s500);text-transform:uppercase;font-weight:600;letter-spacing:.5px}
+    .price-amount{font-family:var(--heading);font-size:24px;color:var(--navy);font-weight:800;line-height:1.1}
+    .booking-action{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+    .btn-book-card{background:var(--coral);color:var(--white);padding:10px 22px;border-radius:var(--r-btn);font-weight:700;font-size:13.5px;letter-spacing:.4px;transition:background .2s;border:none}
+    .btn-book-card:hover{background:var(--coral-h)}
+    .details-link{font-size:11.5px;color:var(--s500);font-weight:500;background:none;border:none;padding:0}
+    .details-link:hover{color:var(--navy);text-decoration:underline}
+
+    /* =====================================================================
+       5. WHY US
+       ===================================================================== */
+    .why-us{background:var(--navy);color:var(--white);padding:100px 20px 90px}
+    .why-header{text-align:center;max-width:780px;margin:0 auto 55px}
+    .why-tag{display:inline-block;color:var(--turquoise);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1.6px;margin-bottom:12px}
+    .why-title{font-size:clamp(26px,3.8vw,38px);font-weight:800;color:var(--white);margin:0 0 16px;letter-spacing:-.5px}
+    .why-sub{font-size:16.5px;color:var(--s400);line-height:1.6;margin:0}
+    .pillars-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-bottom:80px}
+    @media(max-width:992px){.pillars-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:640px){.pillars-grid{grid-template-columns:1fr;gap:20px}}
+    .pillar-card{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);border-radius:var(--r-card);padding:30px 24px;transition:transform .2s,border-color .2s,background .2s;display:flex;flex-direction:column}
+    .pillar-card:hover{transform:translateY(-4px);border-color:rgba(0,210,180,.35);background:rgba(255,255,255,.055)}
+    .pillar-icon{width:52px;height:52px;border-radius:12px;background:rgba(0,210,180,.12);display:flex;align-items:center;justify-content:center;margin-bottom:20px;font-size:26px}
+    .pillar-title{font-size:18px;font-weight:700;color:var(--white);margin:0 0 10px}
+    .pillar-desc{font-size:14px;color:var(--s300);line-height:1.6;margin:0}
+
+    /* Reviews */
+    .reviews-wrap{border-top:1px solid rgba(255,255,255,.1);padding-top:60px}
+    .reviews-h{text-align:center;margin-bottom:36px}
+    .reviews-h h3{margin:0 0 18px;font-size:24px;font-weight:700;color:var(--white)}
+    .trust-banner{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:var(--r-pill);padding:12px 26px;display:inline-flex;align-items:center;flex-wrap:wrap;gap:12px;justify-content:center}
+    .trust-stars{color:var(--amber);font-size:16px;letter-spacing:2px}
+    .trust-text{font-size:13.5px;color:var(--s200);font-weight:600}
+    .trust-text span{color:var(--turquoise);font-weight:700}
+    .reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:25px;margin-top:36px}
+    @media(max-width:900px){.reviews-grid{grid-template-columns:1fr;gap:18px}}
+    .review-card{background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.07);border-radius:var(--r-card);padding:26px;display:flex;flex-direction:column;justify-content:space-between}
+    .review-stars{color:var(--amber);font-size:13px;margin-bottom:14px}
+    .review-quote{font-size:14px;color:var(--s200);line-height:1.65;font-style:italic;margin:0 0 20px}
+    .reviewer-meta{display:flex;align-items:center;gap:12px;border-top:1px solid rgba(255,255,255,.06);padding-top:14px}
+    .reviewer-avatar{width:38px;height:38px;border-radius:50%;background:var(--sky);color:var(--white);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .reviewer-info h4{margin:0;font-size:13.5px;color:var(--white);font-weight:600}
+    .reviewer-info p{margin:2px 0 0;font-size:11.5px;color:var(--s400)}
+
+    /* =====================================================================
+       6. DIVE SITES
+       ===================================================================== */
+    .dive-sites{background:var(--white);padding:95px 20px}
+    .sites-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:40px}
+    @media(max-width:1024px){.sites-grid{grid-template-columns:repeat(2,1fr);gap:20px}}
+    @media(max-width:600px){.sites-grid{grid-template-columns:1fr}}
+    .site-card{position:relative;border-radius:var(--r-card);overflow:hidden;aspect-ratio:4/5;box-shadow:var(--shadow-card);transition:transform .25s,box-shadow .25s;background:var(--navy)}
+    .site-card:hover{transform:translateY(-5px);box-shadow:0 14px 28px rgba(0,0,0,.16)}
+    .site-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+    .site-card:hover img{transform:scale(1.05)}
+    .site-overlay{position:absolute;bottom:0;left:0;width:100%;height:65%;background:linear-gradient(to top,rgba(11,25,44,.95),rgba(11,25,44,.4) 60%,transparent);z-index:1}
+    .site-badges{position:absolute;top:12px;left:12px;display:flex;flex-direction:column;gap:6px;z-index:2}
+    .depth-badge{background:rgba(11,25,44,.88);color:var(--white);padding:4px 9px;border-radius:4px;font-size:11px;font-weight:700;display:inline-block;width:fit-content;letter-spacing:.5px;backdrop-filter:blur(4px)}
+    .lic-badge{color:var(--white);padding:4px 9px;border-radius:4px;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;width:fit-content}
+    .site-name{position:absolute;bottom:16px;left:16px;right:16px;color:var(--white);font-size:18px;font-weight:700;margin:0;z-index:2;text-shadow:0 2px 4px rgba(0,0,0,.6);line-height:1.3}
+
+    /* =====================================================================
+       7. FAQ
+       ===================================================================== */
+    .faq-section{background:var(--s50);padding:95px 20px}
+    .faq-wrapper{max-width:var(--faq-max);margin:0 auto}
+    .faq-item{background:var(--white);border:1px solid var(--s200);border-radius:var(--r-card);margin-bottom:14px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.03);transition:border-color .2s,box-shadow .2s}
+    .faq-item:hover{border-color:var(--s300)}
+    .faq-item.active{border-color:var(--sky);box-shadow:0 4px 16px rgba(2,132,199,.08)}
+    .faq-q{width:100%;text-align:left;background:none;border:none;padding:20px 24px;font-size:16px;font-weight:700;color:var(--navy);display:flex;justify-content:space-between;align-items:center}
+    .faq-icon{width:20px;height:20px;fill:var(--s500);transition:transform .25s,fill .25s;flex-shrink:0;margin-left:16px}
+    .faq-item.active .faq-icon{transform:rotate(180deg);fill:var(--coral)}
+    .faq-answer{max-height:0;overflow:hidden;transition:max-height .35s ease,padding .35s ease;padding:0 24px;color:var(--s600);font-size:14.5px;line-height:1.65}
+    .faq-item.active .faq-answer{max-height:600px;padding:0 24px 22px}
+    .faq-answer p{margin:0 0 10px}
+    .faq-answer p:last-child{margin-bottom:0}
+    .btn-inline-book{display:inline-block;background:var(--sky);color:var(--white);font-weight:700;padding:7px 14px;border-radius:6px;margin-top:6px;font-size:13.5px;transition:background .2s}
+    .btn-inline-book:hover{background:var(--sky-dark)}
+    .btn-inline-pdf{display:inline-flex;align-items:center;gap:6px;color:var(--sky);font-weight:700;text-decoration:underline;margin-top:6px;font-size:14px}
+    .btn-inline-pdf:hover{color:var(--sky-dark)}
+
+    /* =====================================================================
+       8. FOOTER & LOCATION
+       ===================================================================== */
+    .footer{background:var(--footer-dark);color:var(--white);padding:85px 20px 30px;border-top:1px solid rgba(255,255,255,.08)}
+    .security-strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:var(--r-card);padding:16px 24px;margin-bottom:56px}
+    .security-strip-text{font-size:13.5px;font-weight:600;color:var(--s300)}
+    .payment-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+    .pay-badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:5px 10px;border-radius:6px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:var(--s300)}
+    .loc-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;margin-bottom:65px}
+    @media(max-width:960px){.loc-grid{grid-template-columns:1fr;gap:40px}}
+    .loc-info h2{font-size:32px;font-weight:800;color:var(--white);margin:0 0 14px;letter-spacing:-.5px}
+    .loc-lead{color:var(--s400);font-size:15px;margin:0 0 20px}
+    .loc-tag{color:var(--turquoise);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:10px;display:inline-block}
+    .loc-list{display:flex;flex-direction:column;gap:22px;margin-top:24px}
+    .loc-item{display:flex;align-items:flex-start;gap:16px}
+    .loc-bubble{width:44px;height:44px;border-radius:10px;background:rgba(0,210,180,.12);color:var(--turquoise);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:20px}
+    .loc-text h4{margin:0 0 4px;font-size:16px;font-weight:700;color:var(--white)}
+    .loc-text p{margin:0;font-size:14px;color:var(--s400);line-height:1.5}
+    .loc-text a{color:#38BDF8;text-decoration:none;font-weight:600}
+    .loc-text a:hover{text-decoration:underline}
+    .parking-box{background:rgba(255,107,53,.1);border:1px solid rgba(255,107,53,.3);border-radius:10px;padding:16px 20px;margin-top:26px;font-size:13.5px;color:var(--s200);line-height:1.5}
+    .parking-box strong{color:var(--coral)}
+    .map-col{display:flex;flex-direction:column;gap:20px}
+    .map-frame{width:100%;height:340px;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.12);box-shadow:0 10px 30px rgba(0,0,0,.4)}
+    .map-frame iframe{width:100%;height:100%;border:0}
+    .contact-bar{display:flex;gap:12px;flex-wrap:wrap}
+    .btn-contact{flex:1;min-width:160px;padding:12px 18px;border-radius:var(--r-btn);display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:13.5px;transition:all .2s}
+    .btn-wa{background:var(--wa);color:var(--white)} .btn-wa:hover{background:var(--wa-h)}
+    .btn-call{background:rgba(255,255,255,.08);color:var(--white);border:1px solid rgba(255,255,255,.15)} .btn-call:hover{background:rgba(255,255,255,.15)}
+    .footer-divider{height:1px;background:rgba(255,255,255,.08);margin-bottom:32px}
+    .footer-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px}
+    .trust-seals{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+    .seal-pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);padding:6px 14px;border-radius:var(--r-pill);font-size:12px;color:var(--s300);font-weight:600}
+    .seal-dot{width:7px;height:7px;border-radius:50%;background:var(--turquoise)}
+    .footer-copy{font-size:13px;color:var(--s500)}
+    .footer-copy a{color:var(--s400)} .footer-copy a:hover{color:var(--turquoise)}
+
+    /* =====================================================================
+       9. BOOKING MODAL
+       ===================================================================== */
+    .modal-overlay{position:fixed;inset:0;background:rgba(7,13,30,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:2000;display:none;align-items:center;justify-content:center;padding:16px}
+    .modal-overlay.open{display:flex}
+    .modal-window{background:var(--white);border-radius:16px;max-width:560px;width:100%;max-height:90vh;overflow-y:auto;box-shadow:0 25px 60px rgba(0,0,0,.35);animation:modalSlide .25s ease-out}
+    @keyframes modalSlide{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}
+    .modal-hdr{background:var(--navy);color:var(--white);padding:20px 24px;display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid var(--coral)}
+    .modal-hdr h3{margin:0;font-size:17px;font-weight:700;display:flex;align-items:center;gap:8px}
+    .btn-modal-close{background:none;border:none;color:var(--s400);font-size:26px;line-height:1;padding:0;transition:color .15s}
+    .btn-modal-close:hover{color:var(--white)}
+    .modal-body{padding:24px}
+    .modal-act-title{font-size:20px;font-weight:800;color:var(--navy);margin:0 0 8px}
+    .modal-act-price{font-size:16px;color:var(--coral);font-weight:700;margin-bottom:20px}
+    .modal-fg{margin-bottom:16px}
+    .modal-fg label{display:block;font-size:13px;font-weight:600;color:var(--s600);margin-bottom:6px}
+    .modal-select,.modal-input{width:100%;padding:11px 14px;border-radius:var(--r-btn);border:1px solid var(--s300);font-size:14px;font-family:inherit;color:var(--navy)}
+    .secure-note{background:var(--s100);border-radius:var(--r-btn);padding:12px 16px;display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--s600);margin:20px 0}
+    .btn-checkout{display:block;width:100%;background:var(--coral);color:var(--white);text-align:center;padding:14px;border-radius:var(--r-btn);font-weight:700;font-size:15px;border:none;transition:background .2s}
+    .btn-checkout:hover{background:var(--coral-h)}
+
+    /* =====================================================================
+       10. FLOATING WHATSAPP
+       ===================================================================== */
+    .wa-float{position:fixed;bottom:26px;right:26px;width:58px;height:58px;background:var(--wa);border-radius:50%;box-shadow:0 6px 22px rgba(37,211,102,.45);display:flex;align-items:center;justify-content:center;z-index:999;transition:transform .2s,box-shadow .2s;animation:pulseWa 2.8s infinite}
+    .wa-float:hover{transform:scale(1.08);box-shadow:0 8px 28px rgba(37,211,102,.6)}
+    .wa-float svg{width:30px;height:30px;fill:var(--white)}
+    @keyframes pulseWa{0%{box-shadow:0 0 0 0 rgba(37,211,102,.5)}70%{box-shadow:0 0 0 15px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+  </style>
+</head>
+<body>
+
+<!-- ===================================================================
+     1. TOP TRUST BAR
+     =================================================================== -->
+<div class="top-bar">
+  <span>Official Booking Platform of <a href="https://budvadiving.com" target="_blank" rel="noopener noreferrer">Budva Diving Center</a> &bull; Est. 1994</span>
+</div>
+
+<!-- ===================================================================
+     2. HEADER
+     =================================================================== -->
+<header class="main-header" id="header">
+  <div class="hdr-inner">
+    <a href="#top" class="brand">
+      <img src="public/images/brand/budva-diving-logo.png" alt="Budva Diving Center Logo">
+      DIVE IN MONTENEGRO
+    </a>
+    <nav class="nav-links">
+      <a href="#experiences">Experiences</a>
+      <a href="#why-us">Why Us</a>
+      <a href="#dive-sites">Dive Sites</a>
+      <a href="#faq">FAQ</a>
+      <a href="#location">Location</a>
+    </nav>
+    <div class="hdr-actions">
+      <a href="#experiences" class="btn-book-nav">BOOK NOW</a>
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu" aria-expanded="false">
+        <svg id="menuIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-drawer" id="mobileDrawer">
+    <a href="#experiences" class="mobile-link">Experiences</a>
+    <a href="#why-us" class="mobile-link">Why Us</a>
+    <a href="#dive-sites" class="mobile-link">Dive Sites</a>
+    <a href="#faq" class="mobile-link">FAQ</a>
+    <a href="#location" class="mobile-link">Location</a>
+  </nav>
+</header>
+
+<!-- ===================================================================
+     3. HERO
+     =================================================================== -->
+<section class="hero" id="top">
+  <video class="hero-video" autoplay loop muted playsinline poster="public/images/dive-sites/site-st-nikola.jpg">
+    <source src="public/video/ocean-hero.mp4" type="video/mp4">
+  </video>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-pill">
+      <img src="public/images/brand/padi-logo.gif" alt="PADI 5-Star Dive Center">
+      <span>Official PADI 5-Star Dive Resort &bull; Est. 1994</span>
+    </div>
+    <h1 class="hero-title">Explore the Best Diving in the Adriatic</h1>
+    <p class="hero-sub">PADI 5-Star Dive Center &bull; 30+ Years of Experience</p>
+    <a href="#experiences" class="btn-hero">Explore Trips &amp; Courses</a>
+  </div>
+</section>
+
+<!-- ===================================================================
+     4. EXPERIENCES & COURSES
+     =================================================================== -->
+<section class="experiences" id="experiences">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Choose Your Underwater Adventure</h2>
+      <p class="section-sub">Guided boat trips, snorkeling tours, and certified PADI courses in Budva.</p>
+    </div>
+
+    <div class="filter-tabs">
+      <button class="ftab active" data-filter="all">All Experiences</button>
+      <button class="ftab" data-filter="beginners">Beginners</button>
+      <button class="ftab" data-filter="certified">Certified Divers</button>
+      <button class="ftab" data-filter="snorkeling">Snorkeling</button>
+      <button class="ftab" data-filter="courses">PADI Courses</button>
+    </div>
+
+    <div class="cards-grid" id="cardsContainer">
+
+      <!-- 1. Intro Dive -->
+      <article class="activity-card" data-cat="beginners">
+        <div class="card-img-wrap">
+          <span class="card-badge bg-orange">★ Most Popular</span>
+          <img src="public/images/activities/activity-intro-dive-st-nikola.jpg" alt="Introductory boat dive at St. Nikola Island" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div class="card-meta"><span>⏱ 3 – 3.5 Hours</span><span>🚤 Boat Trip</span><span>🕒 08:15 &amp; 14:15 Daily</span></div>
+          <h3 class="card-title">Introductory Boat Dive at St. Nikola Island</h3>
+          <ul class="card-perks">
+            <li>No prior diving experience or license required</li>
+            <li>Complete scuba gear &amp; wetsuit included</li>
+            <li>Dedicated 1-on-1 supervision by certified PADI Instructor</li>
+          </ul>
+          <div class="card-footer">
+            <div class="card-price"><span class="price-label">From</span><span class="price-amount">€70</span></div>
+            <div class="booking-action">
+              <button class="btn-book-card open-booking" data-title="Introductory Boat Dive at St. Nikola Island" data-price="€70">Book Now</button>
+              <button class="details-link open-booking" data-title="Introductory Boat Dive at St. Nikola Island" data-price="€70">More details &amp; schedule ›</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2. Snorkeling -->
+      <article class="activity-card" data-cat="beginners snorkeling">
+        <div class="card-img-wrap">
+          <span class="card-badge bg-green">Family Friendly</span>
+          <img src="public/images/activities/activity-snorkeling-safari.jpg" alt="Snorkeling boat safari around Budva" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div class="card-meta"><span>⏱ 3.5 – 4 Hours</span><span>🚤 Scenic Cruise</span><span>🕒 08:30 Daily</span></div>
+          <h3 class="card-title">Snorkeling Boat Safari to 2 Hidden Bays</h3>
+          <ul class="card-perks">
+            <li>Explore crystal-clear coves around St. Nikola &amp; Budva coast</li>
+            <li>High-end mask, snorkel, fins &amp; safety flotation vest provided</li>
+            <li>Safe, scenic boat adventure suitable for kids and non-divers</li>
+          </ul>
+          <div class="card-footer">
+            <div class="card-price"><span class="price-label">From</span><span class="price-amount">€40</span></div>
+            <div class="booking-action">
+              <button class="btn-book-card open-booking" data-title="Snorkeling Boat Safari to 2 Hidden Bays" data-price="€40">Book Now</button>
+              <button class="details-link open-booking" data-title="Snorkeling Boat Safari to 2 Hidden Bays" data-price="€40">More details &amp; schedule ›</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3. Double Dive -->
+      <article class="activity-card" data-cat="certified">
+        <div class="card-img-wrap">
+          <span class="card-badge bg-blue">Certified Only</span>
+          <img src="public/images/activities/activity-double-dive-boat-trip.jpg" alt="2-tank boat dive trip wrecks and caverns" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div class="card-meta"><span>⏱ 3.5 – 4 Hours</span><span>🚤 2 Boat Dives</span><span>🕒 08:15 Daily</span></div>
+          <h3 class="card-title">2-Tank Boat Dive Trip (Reefs, Caverns, Wreck)</h3>
+          <ul class="card-perks">
+            <li>Guided boat dives at Budva's premier reef &amp; wreck sites</li>
+            <li>12L/15L tanks, weights &amp; professional PADI dive guide</li>
+            <li>Relaxing boat cruise with refreshments during surface interval</li>
+          </ul>
+          <p class="card-note">💡 Bringing a partner? Add an Intro Dive or Snorkeling at checkout!</p>
+          <div class="card-footer">
+            <div class="card-price"><span class="price-label">From</span><span class="price-amount">€90</span></div>
+            <div class="booking-action">
+              <button class="btn-book-card open-booking" data-title="2-Tank Boat Dive Trip (Reefs, Caverns, Wreck)" data-price="€90">Book Now</button>
+              <button class="details-link open-booking" data-title="2-Tank Boat Dive Trip (Reefs, Caverns, Wreck)" data-price="€90">More details &amp; schedule ›</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 4. Refresher -->
+      <article class="activity-card" data-cat="certified">
+        <div class="card-img-wrap">
+          <span class="card-badge bg-teal">Confidence Booster</span>
+          <img src="public/images/activities/activity-refresher-dive.jpg" alt="PADI ReActivate scuba refresher dive" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div class="card-meta"><span>⏱ 4 Hours</span><span>🚤 Boat Trip</span><span>👥 Refresh Your Skills</span></div>
+          <h3 class="card-title">Scuba Skills Refresher (ReActivate)</h3>
+          <ul class="card-perks">
+            <li>Ideal if you haven't dived in the past 12+ months</li>
+            <li>Quick dive theory review &amp; essential safety skill practice</li>
+            <li>1 relaxed open water dive accompanied by a PADI Instructor</li>
+          </ul>
+          <div class="card-footer">
+            <div class="card-price"><span class="price-label">From</span><span class="price-amount">€100</span></div>
+            <div class="booking-action">
+              <button class="btn-book-card open-booking" data-title="Scuba Skills Refresher (ReActivate)" data-price="€100">Book Now</button>
+              <button class="details-link open-booking" data-title="Scuba Skills Refresher (ReActivate)" data-price="€100">More details &amp; schedule ›</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 5. Scuba Diver Course -->
+      <article class="activity-card" data-cat="courses">
+        <div class="card-img-wrap">
+          <span class="card-badge bg-grey">Short on Time?</span>
+          <img src="public/images/activities/activity-padi-scuba-diver.jpg" alt="PADI Scuba Diver entry-level course" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div class="card-meta"><span>⏱ 2 Days</span><span>📜 Max Depth 12m</span><span>🚤 Boat Dives</span></div>
+          <h3 class="card-title">PADI Scuba Diver Course (Entry Level)</h3>
+          <ul class="card-perks">
+            <li>Lifetime international PADI license to dive under pro supervision</li>
+            <li>Covers the first half of the full Open Water Diver course</li>
+            <li>All study materials, rental gear &amp; boat training dives included</li>
+          </ul>
+          <div class="card-footer">
+            <div class="card-price"><span class="price-label">From</span><span class="price-amount">€350</span></div>
+            <div class="booking-action">
+              <button class="btn-book-card open-booking" data-title="PADI Scuba Diver Course (Entry Level)" data-price="€350">Book Now</button>
+              <button class="details-link open-booking" data-title="PADI Scuba Diver Course (Entry Level)" data-price="€350">More details &amp; schedule ›</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 6. Open Water -->
+      <article class="activity-card" data-cat="courses">
+        <div class="card-img-wrap">
+          <span class="card-badge bg-orange">★ Most Popular Course</span>
+          <img src="public/images/activities/activity-padi-open-water.jpg" alt="PADI Open Water Diver certification" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div class="card-meta"><span>⏱ 3 Days</span><span>📜 Max Depth 18m</span><span>🚤 5 Open Water Dives</span></div>
+          <h3 class="card-title">PADI Open Water Diver (Global License)</h3>
+          <ul class="card-perks">
+            <li>Worldwide certification to dive independently with a buddy</li>
+            <li>Confined water skill training + 4 spectacular boat dives</li>
+            <li>Digital materials, certification fee &amp; full gear included</li>
+          </ul>
+          <div class="card-footer">
+            <div class="card-price"><span class="price-label">From</span><span class="price-amount">€430</span></div>
+            <div class="booking-action">
+              <button class="btn-book-card open-booking" data-title="PADI Open Water Diver (Global License)" data-price="€430">Book Now</button>
+              <button class="details-link open-booking" data-title="PADI Open Water Diver (Global License)" data-price="€430">More details &amp; schedule ›</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 7. Advanced -->
+      <article class="activity-card" data-cat="courses">
+        <div class="card-img-wrap">
+          <span class="card-badge bg-blue">Level Up to 30m</span>
+          <img src="public/images/activities/activity-padi-advanced-open-water.jpg" alt="PADI Advanced Open Water Diver course" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div class="card-meta"><span>⏱ 2–3 Days</span><span>📜 Max Depth 30m</span><span>🚤 5 Adventure Dives</span></div>
+          <h3 class="card-title">PADI Advanced Open Water Diver</h3>
+          <ul class="card-perks">
+            <li>Deep Dive &amp; Underwater Navigation training included</li>
+            <li>Choose 3 electives: Cavern diving, Nitrox, Peak Buoyancy &amp; more</li>
+            <li>Unlock deeper, iconic dive sites and historic wrecks globally</li>
+          </ul>
+          <div class="card-footer">
+            <div class="card-price"><span class="price-label">From</span><span class="price-amount">€400</span></div>
+            <div class="booking-action">
+              <button class="btn-book-card open-booking" data-title="PADI Advanced Open Water Diver" data-price="€400">Book Now</button>
+              <button class="details-link open-booking" data-title="PADI Advanced Open Water Diver" data-price="€400">More details &amp; schedule ›</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 8. Rescue -->
+      <article class="activity-card" data-cat="courses">
+        <div class="card-img-wrap">
+          <span class="card-badge bg-red">Safety &amp; Leadership</span>
+          <img src="public/images/activities/activity-padi-rescue-diver.jpg" alt="PADI Rescue Diver course" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div class="card-meta"><span>⏱ 3 Days</span><span>🛡 Rescue Scenarios</span><span>👥 Challenging &amp; Fun</span></div>
+          <h3 class="card-title">PADI Rescue Diver Course</h3>
+          <ul class="card-perks">
+            <li>Learn accident prevention, diver stress &amp; emergency management</li>
+            <li>Hands-on in-water rescue training and realistic scenario practice</li>
+            <li>Essential prerequisite for stepping into professional diving</li>
+          </ul>
+          <div class="card-footer">
+            <div class="card-price"><span class="price-label">From</span><span class="price-amount">€400</span></div>
+            <div class="booking-action">
+              <button class="btn-book-card open-booking" data-title="PADI Rescue Diver Course" data-price="€400">Book Now</button>
+              <button class="details-link open-booking" data-title="PADI Rescue Diver Course" data-price="€400">More details &amp; schedule ›</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 9. Nitrox -->
+      <article class="activity-card" data-cat="courses">
+        <div class="card-img-wrap">
+          <span class="card-badge bg-green">Stay Down Longer</span>
+          <img src="public/images/activities/activity-padi-nitrox.jpg" alt="PADI Enriched Air Nitrox specialty" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div class="card-meta"><span>⏱ 1/2 Day</span><span>⚡ Extended Bottom Time</span><span>📜 Specialty</span></div>
+          <h3 class="card-title">PADI Enriched Air (Nitrox) Specialty</h3>
+          <ul class="card-perks">
+            <li>1 guided boat dive included</li>
+            <li>Learn oxygen analyzer use, gas limits &amp; dive computer setup</li>
+            <li>Enjoy longer no-decompression dive times on deeper wrecks</li>
+          </ul>
+          <div class="card-footer">
+            <div class="card-price"><span class="price-label">From</span><span class="price-amount">€150</span></div>
+            <div class="booking-action">
+              <button class="btn-book-card open-booking" data-title="PADI Enriched Air (Nitrox) Specialty" data-price="€150">Book Now</button>
+              <button class="details-link open-booking" data-title="PADI Enriched Air (Nitrox) Specialty" data-price="€150">More details &amp; schedule ›</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </div><!-- /cards-grid -->
+  </div>
+</section>
+
+<!-- ===================================================================
+     5. WHY CHOOSE US + REVIEWS
+     =================================================================== -->
+<section class="why-us" id="why-us">
+  <div class="container">
+    <div class="why-header">
+      <span class="why-tag">30+ Years of Safety &amp; Heritage</span>
+      <h2 class="why-title">Why Dive With Budva Diving Center?</h2>
+      <p class="why-sub">Setting the gold standard for diver safety, professional education, and Adriatic marine conservation in Montenegro since 1994.</p>
+    </div>
+
+    <div class="pillars-grid">
+      <div class="pillar-card">
+        <div class="pillar-icon">🏆</div>
+        <h3 class="pillar-title">Est. 1994 (30+ Yrs Experience)</h3>
+        <p class="pillar-desc">As Budva's longest-running dive center, we know every hidden reef, cave, and wreck in the area.</p>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-icon">⭐</div>
+        <h3 class="pillar-title">PADI 5-Star Dive Center</h3>
+        <p class="pillar-desc">Globally recognized for the highest standards in diver education, safety equipment, and certified professional instruction.</p>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-icon">🛡️</div>
+        <h3 class="pillar-title">DAN Insured &amp; Covered</h3>
+        <p class="pillar-desc">Your peace of mind is guaranteed. We operate with full Divers Alert Network (DAN) coverage and medical oxygen onboard.</p>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-icon">🌱</div>
+        <h3 class="pillar-title">Eco-Friendly Practices</h3>
+        <p class="pillar-desc">Committed to protecting the Adriatic. We practice zero-impact diving, support Project AWARE clean-ups, and strictly respect marine life.</p>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-icon">👥</div>
+        <h3 class="pillar-title">Small Groups &amp; 1-on-1 Focus</h3>
+        <p class="pillar-desc">No overcrowded boats. We provide dedicated 1-on-1 guidance for beginners and small, buddy-matched groups for certified divers.</p>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-icon">🚤</div>
+        <h3 class="pillar-title">Premium Gear &amp; Dive Boats</h3>
+        <p class="pillar-desc">Dive comfortably on our purpose-built custom dive boat with regularly serviced gear from industry-leading brands.</p>
+      </div>
+    </div>
+
+    <!-- Reviews -->
+    <div class="reviews-wrap">
+      <div class="reviews-h">
+        <h3>Loved by Divers Worldwide</h3>
+        <div class="trust-banner">
+          <span class="trust-stars">★★★★★</span>
+          <span class="trust-text"><span>4.9 / 5.0</span> Rating on Google &amp; TripAdvisor (350+ Reviews)</span>
+        </div>
+      </div>
+      <div class="reviews-grid">
+        <article class="review-card">
+          <div>
+            <div class="review-stars">★★★★★</div>
+            <p class="review-quote">"First time diving, felt 100% safe with our instructor. St. Nikola island was stunning! Highly recommend to any beginners visiting Budva."</p>
+          </div>
+          <div class="reviewer-meta">
+            <div class="reviewer-avatar">MS</div>
+            <div class="reviewer-info"><h4>Mark S.</h4><p>United Kingdom &bull; Introductory Dive</p></div>
+          </div>
+        </article>
+        <article class="review-card">
+          <div>
+            <div class="review-stars">★★★★★</div>
+            <p class="review-quote">"Did the double dive on the wrecks. Great custom boat, professional crew, top DAN standards, and premium equipment. Best dive center in Montenegro!"</p>
+          </div>
+          <div class="reviewer-meta">
+            <div class="reviewer-avatar">LM</div>
+            <div class="reviewer-info"><h4>Lukas M.</h4><p>Germany &bull; 2-Tank Boat Dive</p></div>
+          </div>
+        </article>
+        <article class="review-card">
+          <div>
+            <div class="review-stars">★★★★★</div>
+            <p class="review-quote">"Took the Open Water course here with my daughter. Best decision of our holiday. Calm instructors, clear explanations, truly a 5-star experience."</p>
+          </div>
+          <div class="reviewer-meta">
+            <div class="reviewer-avatar">ER</div>
+            <div class="reviewer-info"><h4>Elena R.</h4><p>France &bull; PADI Open Water Course</p></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================================
+     6. DIVE SITES
+     =================================================================== -->
+<section class="dive-sites" id="dive-sites">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Explore Budva's Best Dive Sites</h2>
+      <p class="section-sub">Located around St. Nikola Island and Budva Bay. From shallow beginner reefs to deep historic shipwrecks.</p>
+    </div>
+    <div class="sites-grid">
+
+      <article class="site-card">
+        <img src="public/images/dive-sites/site-st-nikola.jpg" alt="St. Nikola Island try dive site" loading="lazy">
+        <div class="site-overlay"></div>
+        <div class="site-badges"><span class="depth-badge">⇂ 2 – 6m</span><span class="lic-badge bg-green">Beginners</span></div>
+        <h3 class="site-name">St. Nikola (Try Dive Site)</h3>
+      </article>
+
+      <article class="site-card">
+        <img src="public/images/dive-sites/site-tunnels.jpg" alt="Tunnels dive site Budva" loading="lazy">
+        <div class="site-overlay"></div>
+        <div class="site-badges"><span class="depth-badge">⇂ 10 – 12m</span><span class="lic-badge bg-blue">OW License Required</span></div>
+        <h3 class="site-name">Tunnels</h3>
+      </article>
+
+      <article class="site-card">
+        <img src="public/images/dive-sites/site-mogren.jpg" alt="Mogren Reef dive site" loading="lazy">
+        <div class="site-overlay"></div>
+        <div class="site-badges"><span class="depth-badge">⇂ 12 – 18m</span><span class="lic-badge bg-blue">OW License Required</span></div>
+        <h3 class="site-name">Mogren Reef</h3>
+      </article>
+
+      <article class="site-card">
+        <img src="public/images/dive-sites/site-pyramide.jpg" alt="Pyramide dive site" loading="lazy">
+        <div class="site-overlay"></div>
+        <div class="site-badges"><span class="depth-badge">⇂ 15 – 25m</span><span class="lic-badge bg-blue">OW License Required</span><span class="lic-badge bg-red">AOW Required</span></div>
+        <h3 class="site-name">Pyramide</h3>
+      </article>
+
+      <article class="site-card">
+        <img src="public/images/dive-sites/site-galiola.jpg" alt="Galiola Bell Tower dive site" loading="lazy">
+        <div class="site-overlay"></div>
+        <div class="site-badges"><span class="depth-badge">⇂ 15 – 30m</span><span class="lic-badge bg-blue">OW License Required</span><span class="lic-badge bg-red">AOW Required</span></div>
+        <h3 class="site-name">Galiola Bell Tower</h3>
+      </article>
+
+      <article class="site-card">
+        <img src="public/images/dive-sites/site-light-house.jpg" alt="Light House dive site" loading="lazy">
+        <div class="site-overlay"></div>
+        <div class="site-badges"><span class="depth-badge">⇂ 20 – 30m</span><span class="lic-badge bg-red">AOW Required</span></div>
+        <h3 class="site-name">Light House</h3>
+      </article>
+
+      <article class="site-card">
+        <img src="public/images/dive-sites/site-oreste-wreck.jpg" alt="Oreste historic wreck dive" loading="lazy">
+        <div class="site-overlay"></div>
+        <div class="site-badges"><span class="depth-badge">⇂ 30 – 35m</span><span class="lic-badge bg-red">AOW Required</span></div>
+        <h3 class="site-name">Oreste Historic Wreck</h3>
+      </article>
+
+      <article class="site-card">
+        <img src="public/images/dive-sites/site-jaz-cape.jpg" alt="Jaz Cape dive site" loading="lazy">
+        <div class="site-overlay"></div>
+        <div class="site-badges"><span class="depth-badge">⇂ 15 – 30m</span><span class="lic-badge bg-blue">OW License Required</span><span class="lic-badge bg-red">AOW Required</span></div>
+        <h3 class="site-name">Jaz Cape</h3>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================================
+     7. FAQ
+     =================================================================== -->
+<section class="faq-section" id="faq">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Frequently Asked Questions</h2>
+      <p class="section-sub">Everything you need to know about booking, requirements, safety, and equipment.</p>
+    </div>
+    <div class="faq-wrapper">
+
+      <div class="faq-item active">
+        <button class="faq-q">
+          <span>1) Do I need a reservation to dive with you, and how can I book?</span>
+          <svg class="faq-icon" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+        </button>
+        <div class="faq-answer">
+          <p>Yes — a reservation is required. Even though we have a large capacity and one of the largest dive boats in Montenegro, during peak season we are often unable to accept walk-ins.</p>
+          <p>To guarantee your spot, please book in advance using our online booking system.</p>
+          <a href="#experiences" class="btn-inline-book">Book Online</a>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">
+          <span>2) Which languages do you speak?</span>
+          <svg class="faq-icon" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+        </button>
+        <div class="faq-answer">
+          <p>Our international dive team fluently speaks <strong>English, German, French, Swedish, Russian, and Montenegrin/Serbian</strong>. Dive briefings and digital study materials are available in all major languages.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">
+          <span>3) I've never dived — what are my options?</span>
+          <svg class="faq-icon" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+        </button>
+        <div class="faq-answer">
+          <p>We offer beginner Introductory Boat Dives and entry-level PADI courses. For introductory try dives, strong swimming experience is not required — our dedicated instructor stays right beside you 1-on-1 in calm, controlled waters. The minimum age for scuba experiences is <strong>10 years old</strong>.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">
+          <span>4) Do I need a medical certificate to dive?</span>
+          <svg class="faq-icon" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+        </button>
+        <div class="faq-answer">
+          <p>In most cases, no. You will be asked to complete a standard PADI Diver Medical Questionnaire at the dive center before your activity. If you answer "Yes" to any medical condition, physician clearance is required prior to diving.</p>
+          <a href="https://www.padi.com/sites/default/files/documents/2020-08/10346E_Diver_Medical_Form.pdf" target="_blank" rel="noopener noreferrer" class="btn-inline-pdf">📄 Diver Medical Questionnaire (PDF)</a>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">
+          <span>5) I haven't been diving for a few years — can I still dive?</span>
+          <svg class="faq-icon" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+        </button>
+        <div class="faq-answer">
+          <p>Yes! We recommend a <strong>PADI Refresher / ReActivate session</strong> if you haven't dived in more than 12+ months. We review essential safety skills and take you on a relaxed open water dive to rebuild confidence.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">
+          <span>6) What can I see while diving in Budva and St. Nikola Island?</span>
+          <svg class="faq-icon" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+        </button>
+        <div class="faq-answer">
+          <p>Budva offers a classic Mediterranean underwater landscape: colorful reef fish, moray eels, octopus, lobsters, seahorses, and occasionally rays — alongside dramatic rocky drop-offs, underwater tunnels, caverns, and the famous Oreste shipwreck.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">
+          <span>7) Can I request a specific site or dive the Oreste wreck?</span>
+          <svg class="faq-icon" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+        </button>
+        <div class="faq-answer">
+          <p>We choose dive sites daily based on sea conditions and always do our best to accommodate requests when safe.</p>
+          <p><strong>Oreste Wreck Policy:</strong> An Advanced Open Water Diver (AOW) certification is required, plus at least one day of check dives with us first to verify buoyancy and safety.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">
+          <span>8) What are the water conditions, temperature, and visibility?</span>
+          <svg class="faq-icon" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+        </button>
+        <div class="faq-answer">
+          <p>From May to November, underwater visibility is typically around <strong>20–25 metres</strong> in crystal-clear Adriatic waters. Water temperature ranges from 18°C in May/early June up to 26°C–28°C in July–September, and 20°C–22°C in October.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">
+          <span>9) What should I bring, and can non-divers join on the boat?</span>
+          <svg class="faq-icon" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+        </button>
+        <div class="faq-answer">
+          <p><strong>What to bring:</strong> Swimwear, a beach towel, and dry clothes to change into. We provide all diving equipment.</p>
+          <p><strong>Non-divers are welcome!</strong> Family members can join as passengers, take an Introductory Dive, or join our Snorkeling Safari.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">
+          <span>10) What happens in case of bad weather, and where can I park?</span>
+          <svg class="faq-icon" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+        </button>
+        <div class="faq-answer">
+          <p><strong>Bad weather policy:</strong> If sea conditions are unsafe, we cancel the departure and offer a full reschedule or immediate refund. Safety always comes first.</p>
+          <p><strong>Parking:</strong> We are on the pedestrian beach promenade. The nearest paid parking is at Hotel Slovenska Plaža (3–4 min walk, from €1.50–€2.00/hr). Not suitable for large campers/RVs.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================================
+     8. FOOTER & LOCATION
+     =================================================================== -->
+<footer class="footer" id="location">
+  <div class="container">
+
+    <div class="security-strip">
+      <span class="security-strip-text">🔒 100% Secure Checkout &bull; 256-bit SSL Encrypted &bull; Instant Confirmation</span>
+      <div class="payment-row">
+        <span class="pay-badge">VISA</span>
+        <span class="pay-badge">Mastercard</span>
+        <span class="pay-badge">Apple Pay</span>
+        <span class="pay-badge">Google Pay</span>
+        <span class="pay-badge">🔒 SSL 256-Bit</span>
+      </div>
+    </div>
+
+    <div class="loc-grid">
+      <div class="loc-info">
+        <span class="loc-tag">Visit Our Dive Base</span>
+        <h2>Budva Diving Center</h2>
+        <p class="loc-lead">Located directly on the Slovenska Beach promenade with our custom dive boat moored just steps away.</p>
+        <div class="loc-list">
+          <div class="loc-item">
+            <div class="loc-bubble">📍</div>
+            <div class="loc-text">
+              <h4>Address &amp; Base</h4>
+              <p>Slovenska Obala (Beach Promenade), 85310 Budva, Montenegro<br><em>Right next to the beach, 300m from Hotel Slovenska Plaža</em></p>
+            </div>
+          </div>
+          <div class="loc-item">
+            <div class="loc-bubble">🕒</div>
+            <div class="loc-text">
+              <h4>Season &amp; Working Hours</h4>
+              <p>Open Daily: <strong>08:30 – 20:00</strong> (May 1st – November 15th)<br>Boat departures: 09:30 Morning &amp; 14:00 Afternoon</p>
+            </div>
+          </div>
+          <div class="loc-item">
+            <div class="loc-bubble">📞</div>
+            <div class="loc-text">
+              <h4>Phone &amp; WhatsApp</h4>
+              <p><a href="https://wa.me/38269000000" target="_blank" rel="noopener noreferrer">+382 69 000 000</a> (English, German, French)<br><a href="mailto:info@budvadiving.com">info@budvadiving.com</a></p>
+            </div>
+          </div>
+        </div>
+        <div class="parking-box">
+          <strong>🚗 Parking Advice:</strong> As we are on the pedestrian beach strip, parking is available at Hotel Slovenska Plaža (from €1.50–€2.00/hr), just 3–4 minutes walk. Campers and motorhomes should use Budva main bus terminal parking.
+        </div>
+      </div>
+
+      <div class="map-col">
+        <div class="map-frame">
+          <iframe title="Budva Diving Center on Google Maps"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2948.3308722240985!2d18.841315576598555!3d42.28212137120025!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x134dd496e626e2a1%3A0x60dfc572a106b02!2sSlovenska%20Beach!5e0!3m2!1sen!2sme!4v1700000000000!5m2!1sen!2sme"
+            loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+        <div class="contact-bar">
+          <a href="https://wa.me/38269000000" target="_blank" rel="noopener noreferrer" class="btn-contact btn-wa">💬 Chat on WhatsApp</a>
+          <a href="tel:+38269000000" class="btn-contact btn-call">📞 Call Our Base</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-divider"></div>
+    <div class="footer-bottom">
+      <div class="trust-seals">
+        <span class="seal-pill"><span class="seal-dot"></span> PADI 5-Star Dive Resort #3521</span>
+        <span class="seal-pill"><span class="seal-dot"></span> DAN Commercial Insurance</span>
+        <span class="seal-pill"><span class="seal-dot"></span> TrekkSoft 256-Bit SSL Checkout</span>
+        <span class="seal-pill"><span class="seal-dot"></span> Est. 1994 (30+ Years)</span>
+      </div>
+      <div class="footer-copy">
+        <p>&copy; 1994 – 2026 Budva Diving Center. All rights reserved. <a href="https://budvadiving.com" target="_blank" rel="noopener noreferrer">budvadiving.com</a></p>
+      </div>
+    </div>
+
+  </div>
+</footer>
+
+<!-- ===================================================================
+     9. BOOKING MODAL
+     =================================================================== -->
+<div class="modal-overlay" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-window">
+    <div class="modal-hdr">
+      <h3 id="modalTitle">🔒 TrekkSoft Secure Booking</h3>
+      <button class="btn-modal-close" id="modalClose" aria-label="Close">&times;</button>
+    </div>
+    <div class="modal-body">
+      <h4 class="modal-act-title" id="modalActivityTitle">Activity Name</h4>
+      <div class="modal-act-price" id="modalActivityPrice">From €00</div>
+      <div class="modal-fg">
+        <label for="bookingDate">Select Date:</label>
+        <input type="date" id="bookingDate" class="modal-input" value="2026-06-15">
+      </div>
+      <div class="modal-fg">
+        <label for="bookingSlot">Preferred Departure Time:</label>
+        <select id="bookingSlot" class="modal-select">
+          <option>Morning Trip (09:30 – 12:30)</option>
+          <option>Afternoon Trip (14:00 – 17:00)</option>
+        </select>
+      </div>
+      <div class="modal-fg">
+        <label for="bookingGuests">Number of Participants:</label>
+        <select id="bookingGuests" class="modal-select">
+          <option>1 Person</option>
+          <option>2 People</option>
+          <option>3 People</option>
+          <option>4 People (Small Group)</option>
+          <option>5+ People (Private Group)</option>
+        </select>
+      </div>
+      <div class="secure-note">
+        <span>🛡️</span>
+        <span>Free cancellation up to 24 hours before trip. Instant TrekkSoft confirmation voucher via email.</span>
+      </div>
+      <button class="btn-checkout" id="checkoutBtn">Continue to TrekkSoft Payment ›</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================================================================
+     10. FLOATING WHATSAPP
+     =================================================================== -->
+<a href="https://wa.me/38269000000" target="_blank" rel="noopener noreferrer" class="wa-float" title="Chat with us on WhatsApp" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.196 8.196 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24m4.52 11.58c-.19-.09-1.11-.55-1.28-.61-.17-.07-.29-.09-.41.09-.12.18-.47.61-.58.73-.11.12-.22.14-.4.05-.19-.09-.79-.29-1.51-.93-.56-.5-.94-1.11-1.05-1.3-.11-.19-.01-.29.08-.38.08-.08.19-.22.28-.33.09-.11.12-.19.18-.31.06-.12.03-.24-.01-.33-.05-.09-.41-1-.57-1.37-.15-.36-.31-.31-.41-.31-.11 0-.23-.01-.36-.01-.12 0-.33.05-.5.23-.17.18-.66.65-.66 1.58s.68 1.83.77 1.96c.09.12 1.33 2.04 3.23 2.86.45.2.8.32 1.08.4.46.15.87.13 1.2.08.37-.06 1.11-.45 1.27-.89.16-.44.16-.81.11-.89-.04-.08-.16-.13-.35-.22Z"/>
+  </svg>
+</a>
+
+<script>
+  // ---- Sticky Header ----
+  const header = document.getElementById('header');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 50);
+  }, {passive:true});
+
+  // ---- Mobile Menu ----
+  const toggle = document.getElementById('mobileToggle');
+  const drawer = document.getElementById('mobileDrawer');
+  toggle.addEventListener('click', () => {
+    const open = drawer.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open);
+  });
+  document.querySelectorAll('.mobile-link').forEach(link => {
+    link.addEventListener('click', () => { drawer.classList.remove('open'); toggle.setAttribute('aria-expanded','false'); });
+  });
+
+  // ---- Experience Filter ----
+  const ftabs = document.querySelectorAll('.ftab');
+  const cards = document.querySelectorAll('.activity-card');
+  ftabs.forEach(btn => {
+    btn.addEventListener('click', () => {
+      ftabs.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.filter;
+      cards.forEach(card => {
+        card.dataset.hidden = (f !== 'all' && !card.dataset.cat.includes(f)).toString();
+      });
+    });
+  });
+
+  // ---- FAQ Accordion ----
+  document.querySelectorAll('.faq-q').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item');
+      const isOpen = item.classList.contains('active');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+      if (!isOpen) item.classList.add('active');
+    });
+  });
+
+  // ---- Booking Modal ----
+  const modal = document.getElementById('bookingModal');
+  const modalTitle = document.getElementById('modalActivityTitle');
+  const modalPrice = document.getElementById('modalActivityPrice');
+
+  document.querySelectorAll('.open-booking').forEach(btn => {
+    btn.addEventListener('click', () => {
+      modalTitle.textContent = btn.dataset.title || 'Diving Experience';
+      modalPrice.textContent = 'Price: ' + (btn.dataset.price || '€65') + ' per person';
+      modal.classList.add('open');
+    });
+  });
+
+  document.getElementById('modalClose').addEventListener('click', () => modal.classList.remove('open'));
+  modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
+  window.addEventListener('keydown', e => { if (e.key === 'Escape') modal.classList.remove('open'); });
+
+  document.getElementById('checkoutBtn').addEventListener('click', () => {
+    alert('TrekkSoft Live Integration: In production, this button connects directly to your TrekkSoft payment gateway. Configure VITE_TREKKSOFT_MERCHANT_URL to enable live checkout.');
+  });
+</script>
+
+</body>
+</html>

@@ -20,6 +20,7 @@ export function DiveSitesSection() {
                 alt={site.imageAlt}
                 className="site-img"
                 loading="lazy"
+                decoding="async"
               />
               <div className="site-overlay" />
               <div className="site-badges">

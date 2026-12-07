@@ -3,85 +3,72 @@ import type { FaqItem } from '@/types/faq';
 export const faqItems: FaqItem[] = [
   {
     id: 'reservation',
-    question: '1) Do I need a reservation to dive with you, and how can I book?',
+    question: 'Do I need a reservation to dive with you?',
     paragraphs: [
-      'Yes — a reservation is required. Even though we have a large capacity and one of the largest dive boats in Montenegro, during peak season we are often unable to accept walk-ins.',
-      'To guarantee your spot, please book in advance using our online booking system so we can match your group by experience level and reserve the right equipment.',
+      'Yes, a reservation is required. Even though we have a large capacity, we’re often unable to accept walk-ins during peak season. Please book in advance to guarantee your spot.',
     ],
     ctaType: 'book',
   },
   {
     id: 'languages',
-    question: '2) Which languages do you speak?',
-    paragraphs: [
-      'Our international dive team fluently speaks English, German, French, Swedish, Russian, and Montenegrin/Serbian. Dive briefings and digital study materials are available in all major languages.',
-    ],
+    question: 'Which languages do you speak?',
+    paragraphs: ['We speak English, German, French, Swedish, Russian, and Montenegrin.'],
   },
   {
     id: 'never-dived',
-    question: '3) I’ve never dived / I’m not confident in the water — what can I do?',
+    question: 'I’ve never dived before, what are my options?',
     paragraphs: [
-      'We offer beginner Introductory Boat Dives and entry-level PADI courses if you’d like to get certified. For introductory try dives, strong swimming experience is not required — our dedicated instructor stays right beside you 1-on-1 in calm, controlled waters.',
-    ],
-  },
-  {
-    id: 'min-age',
-    question: '4) What is the minimum age to dive?',
-    paragraphs: [
-      'For beginner scuba experiences (Intro Dive) and PADI certifications, the minimum age is 10 years old. For snorkeling trips, kids of all ages accompanied by parents are welcome!',
+      'We offer beginner intro dives where strong swimming experience is not required. Our instructors will guide you 1-on-1. The minimum age for scuba experiences is 10 years old.',
     ],
   },
   {
     id: 'medical',
-    question: '5) Do I need a medical certificate to dive?',
+    question: 'Do I need a medical certificate?',
     paragraphs: [
-      'In most cases, no. You will be asked to complete a standard PADI Diver Medical Questionnaire at the dive center before your activity. If you answer "Yes" to any medical condition, physician clearance is required prior to diving.',
+      'In most cases, no. You will be asked to complete a medical questionnaire at the dive center. If you have medical concerns, please consult a doctor.',
     ],
     ctaType: 'medical-pdf',
   },
   {
     id: 'refresher',
-    question: '6) I haven’t been diving for a few years — can I still dive?',
+    question: 'I haven’t dived in years, can I still dive?',
     paragraphs: [
-      'Yes! For your safety and comfort, we recommend a PADI Refresher / ReActivate session if you haven’t dived in more than 12+ months. We review essential safety skills and take you on a relaxed open water dive to rebuild confidence.',
-    ],
-  },
-  {
-    id: 'marine-life',
-    question: '7) What can I see while diving in Budva and St. Nikola Island?',
-    paragraphs: [
-      'Budva offers a classic Mediterranean underwater landscape: colorful reef fish, moray eels, octopus, lobsters, seahorses, and occasionally rays — alongside dramatic rocky drop-offs, underwater tunnels, caverns, and historic shipwrecks.',
+      'Yes. For your safety, we recommend a PADI Refresher / ReActivate session if you haven’t dived in more than 1 to 2 years.',
     ],
   },
   {
     id: 'oreste-wreck',
-    question: '8) Can I request a specific dive site or dive the Oreste wreck?',
+    question: 'Can I request a specific dive site or the Oreste Wreck?',
     paragraphs: [
-      'We choose dive sites daily based on sea conditions and diver experience levels, and always do our best to accommodate requests when safe.',
-      'Oreste Wreck Policy: Diving the Oreste wreck requires at least an Advanced Open Water Diver (AOW) certification, plus at least one day of check dives with us first so we can verify buoyancy and ensure the safest experience.',
+      'We choose sites daily based on sea conditions. For the Oreste Wreck, an Advanced Open Water license is required, and guests must complete at least one day of diving with us first as a check dive.',
     ],
   },
   {
     id: 'conditions',
-    question: '9) What are the water conditions, temperature, and visibility?',
+    question: 'What are the water conditions like (Temp & Visibility)?',
     paragraphs: [
-      'From May to November, underwater visibility is typically around 20–25 meters in clear Adriatic waters. Water temperature ranges from 18°C in May/early June up to 26°C–28°C in July–September, and 20°C–22°C in October.',
+      'From May to November, visibility is usually 20–25 meters. Water temperature varies from 18°C to 26°C depending on the month.',
     ],
   },
   {
     id: 'what-to-bring',
-    question: '10) What should I bring, and can non-divers join on the boat?',
+    question: 'What should I bring and can non-divers join?',
     paragraphs: [
-      'Bring swimwear, a beach towel, and dry clothes to change into. We provide all diving equipment, though you are welcome to bring your own mask or dive computer.',
-      'Non-divers are welcome! Partners and family members can join the boat as passengers, take an Introductory Dive, or join our Snorkeling Safari.',
+      'Bring swimwear and a towel. We provide all scuba gear. Non-divers are welcome to join the boat as passengers, go snorkeling, or try an intro dive!',
     ],
   },
   {
-    id: 'weather-parking',
-    question: '11) What happens in case of bad weather, and where can I park?',
+    id: 'weather',
+    question: 'What happens in case of bad weather?',
     paragraphs: [
-      'Bad weather policy: If sea conditions are unsafe, we cancel the departure and offer a full reschedule or immediate refund.',
-      'Parking: Because we are located directly on the pedestrian beach promenade, vehicle traffic is prohibited. The nearest paid parking is at Hotel Slovenska Plaža (3–4 minutes walk, from €1.50–€2.00/hr). Note: not suitable for large campers/RVs.',
+      'If we assess that the sea is not safe, we cancel the departure and offer alternative dates or refunds.',
+    ],
+  },
+  {
+    id: 'parking',
+    question: 'Can I park close to the dive center?',
+    paragraphs: [
+      'We are on a pedestrian beach. The nearest paid parking is by Hotel Slovenska Plaža (about 3–4 min walk), from €2/hour. Not suitable for campers.',
     ],
   },
 ];

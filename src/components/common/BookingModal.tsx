@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import { buildTrekksoftCheckout } from '@/services/bookingService';
 import type { BookingFormState, BookingSelection } from '@/types/booking';
 
+const todayIso = () => new Date().toISOString().slice(0, 10);
+
 interface BookingModalProps {
   selection: BookingSelection | null;
   onClose: () => void;
@@ -9,8 +11,8 @@ interface BookingModalProps {
 
 export function BookingModal({ selection, onClose }: BookingModalProps) {
   const [form, setForm] = useState<BookingFormState>({
-    date: '2026-06-15',
-    departureTime: 'Morning Trip (09:30 – 12:30)',
+    date: todayIso(),
+    departureTime: 'Morning Trip (08:15)',
     participants: '1 Person',
   });
   const [feedbackMessage, setFeedbackMessage] = useState<string | null>(null);
@@ -80,6 +82,7 @@ export function BookingModal({ selection, onClose }: BookingModalProps) {
             <input
               id="booking-date"
               type="date"
+              min={todayIso()}
               className="modal-input"
               value={form.date}
               onChange={(e) => setForm((prev) => ({ ...prev, date: e.target.value }))}
@@ -94,8 +97,8 @@ export function BookingModal({ selection, onClose }: BookingModalProps) {
               value={form.departureTime}
               onChange={(e) => setForm((prev) => ({ ...prev, departureTime: e.target.value }))}
             >
-              <option>Morning Trip (09:30 – 12:30)</option>
-              <option>Afternoon Trip (14:00 – 17:00)</option>
+              <option>Morning Trip (08:15)</option>
+              <option>Afternoon Trip (14:15)</option>
             </select>
           </div>
 

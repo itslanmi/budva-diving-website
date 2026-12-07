@@ -17,9 +17,9 @@ export function ReviewsSection() {
             <span>{summary.rating.toFixed(1)} / 5.0</span> {summary.sourceLabel} (
             {summary.totalReviews}+ Reviews)
           </span>
-          <span className="reviews-mode-badge">
-            {isLoading ? 'Syncing...' : summary.isLiveApi ? 'Live Google API' : 'Verified Guests'}
-          </span>
+          {(isLoading || summary.isLiveApi) && (
+            <span className="reviews-mode-badge">{isLoading ? 'Syncing...' : 'Live Google Reviews'}</span>
+          )}
         </div>
       </div>
 
