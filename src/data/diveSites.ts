@@ -19,7 +19,7 @@ export const diveSites: DiveSite[] = [
   },
   {
     id: 'mogren',
-    name: 'Mogren Reef',
+    name: 'Mogren',
     depthRange: '12 – 18m',
     image: '/images/dive-sites/site-mogren.jpg',
     imageAlt: 'Marine life along Mogren Reef in Budva',
@@ -38,7 +38,7 @@ export const diveSites: DiveSite[] = [
   },
   {
     id: 'galiola',
-    name: 'Galiola Bell Tower',
+    name: 'Galiola',
     depthRange: '15 – 30m',
     image: '/images/dive-sites/site-galiola.jpg',
     imageAlt: 'Steep wall and reef at Galiola dive site',
@@ -57,7 +57,7 @@ export const diveSites: DiveSite[] = [
   },
   {
     id: 'oreste-wreck',
-    name: 'Oreste Historic Wreck',
+    name: 'Oreste Wreck',
     depthRange: '30 – 35m',
     image: '/images/dive-sites/site-oreste-wreck.jpg',
     imageAlt: 'Historic Oreste shipwreck off the coast of Budva',

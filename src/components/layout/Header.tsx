@@ -1,15 +1,21 @@
 import { useEffect, useState } from 'react';
 import { siteConfig } from '@/data/siteConfig';
+import type { ExperienceFilter } from '@/types/experience';
 
-const navLinks = [
-  { href: '#experiences', label: 'Experiences' },
-  { href: '#why-us', label: 'Why Us' },
+/** Header menu. `filter` pre-selects a tab in the Experiences section when clicked. */
+const navLinks: { href: string; label: string; filter?: ExperienceFilter }[] = [
+  { href: '#experiences', label: 'Diving', filter: 'all' },
+  { href: '#experiences', label: 'Snorkeling', filter: 'snorkeling' },
+  { href: '#experiences', label: 'Courses', filter: 'courses' },
   { href: '#dive-sites', label: 'Dive Sites' },
-  { href: '#faq', label: 'FAQ' },
-  { href: '#location', label: 'Location' },
+  { href: '#why-us', label: 'Why Us' },
 ];
 
-export function Header() {
+interface HeaderProps {
+  onSelectFilter: (filter: ExperienceFilter) => void;
+}
+
+export function Header({ onSelectFilter }: HeaderProps) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -22,6 +28,10 @@ export function Header() {
   }, []);
 
   const closeMobileMenu = () => setMobileMenuOpen(false);
+  const handleNavClick = (filter?: ExperienceFilter) => {
+    if (filter) onSelectFilter(filter);
+    closeMobileMenu();
+  };
 
   return (
     <header className={`main-header ${isScrolled ? 'scrolled' : ''}`} id="header">
@@ -37,7 +47,7 @@ export function Header() {
 
         <nav className="nav-links" aria-label="Primary navigation">
           {navLinks.map((link) => (
-            <a key={link.href} href={link.href}>
+            <a key={link.label} href={link.href} onClick={() => handleNavClick(link.filter)}>
               {link.label}
             </a>
           ))}
@@ -86,7 +96,7 @@ export function Header() {
         aria-label="Mobile navigation"
       >
         {navLinks.map((link) => (
-          <a key={link.href} href={link.href} onClick={closeMobileMenu}>
+          <a key={link.label} href={link.href} onClick={() => handleNavClick(link.filter)}>
             {link.label}
           </a>
         ))}

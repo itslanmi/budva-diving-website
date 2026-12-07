@@ -1,6 +1,5 @@
+import { PaymentIcons } from '@/components/common/PaymentIcons';
 import { siteConfig } from '@/data/siteConfig';
-
-const paymentMethods = ['VISA', 'Mastercard', 'Apple Pay', 'Google Pay', 'SSL 256-Bit'];
 
 export function FooterSection() {
   const whatsappUrl = `https://wa.me/${siteConfig.contact.whatsappNumber}`;
@@ -12,13 +11,7 @@ export function FooterSection() {
           <span className="security-strip-text">
             🔒 100% Secure Checkout • 256-bit SSL Encrypted • Instant Confirmation
           </span>
-          <div className="payment-icons-row" aria-label="Supported payment methods">
-            {paymentMethods.map((method) => (
-              <span key={method} className="payment-badge">
-                {method}
-              </span>
-            ))}
-          </div>
+          <PaymentIcons />
         </div>
 
         <div className="location-grid">
@@ -113,7 +106,7 @@ export function FooterSection() {
         <div className="footer-bottom-grid">
           <div className="footer-trust-seals">
             <span className="seal-pill">
-              <span className="seal-dot" /> PADI 5-Star Dive Resort {siteConfig.padiCenterNumber}
+              <span className="seal-dot" /> PADI 5-Star Dive Center
             </span>
             <span className="seal-pill">
               <span className="seal-dot" /> DAN Commercial Insurance

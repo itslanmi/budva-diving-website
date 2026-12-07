@@ -1,14 +1,19 @@
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { experienceFilters, experiences } from '@/data/experiences';
 import type { BookingSelection } from '@/types/booking';
 import type { ExperienceFilter } from '@/types/experience';
 
 interface ExperiencesSectionProps {
+  activeFilter: ExperienceFilter;
+  onFilterChange: (filter: ExperienceFilter) => void;
   onSelectExperience: (selection: BookingSelection) => void;
 }
 
-export function ExperiencesSection({ onSelectExperience }: ExperiencesSectionProps) {
-  const [activeFilter, setActiveFilter] = useState<ExperienceFilter>('all');
+export function ExperiencesSection({
+  activeFilter,
+  onFilterChange,
+  onSelectExperience,
+}: ExperiencesSectionProps) {
 
   const filteredExperiences = useMemo(() => {
     if (activeFilter === 'all') {
@@ -35,7 +40,7 @@ export function ExperiencesSection({ onSelectExperience }: ExperiencesSectionPro
               role="tab"
               aria-selected={activeFilter === tab.id}
               className={`filter-btn ${activeFilter === tab.id ? 'active' : ''}`}
-              onClick={() => setActiveFilter(tab.id)}
+              onClick={() => onFilterChange(tab.id)}
             >
               {tab.label}
             </button>
@@ -64,6 +69,9 @@ export function ExperiencesSection({ onSelectExperience }: ExperiencesSectionPro
                     alt={item.imageAlt}
                     className="card-img"
                     loading="lazy"
+                    decoding="async"
+                    width={1200}
+                    height={800}
                   />
                 </div>
 
