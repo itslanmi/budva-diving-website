@@ -6,6 +6,7 @@ Responsive one-page booking platform for **Budva Diving Center (Dive in Monteneg
 
 - **Framework:** React 19 + TypeScript + Vite 6
 - **Styling:** Semantic CSS with design tokens (`Montserrat` headings + `Inter` body)
+- **Icons:** [Lucide](https://lucide.dev) via `lucide-react` (ISC). WhatsApp logo from [Simple Icons](https://simpleicons.org) (CC0)
 - **Booking Integration:** Modular TrekkSoft modal & URL builder (`src/services/bookingService.ts`)
 - **Reviews Integration:** Pluggable Google Places API (New) proxy (`api/reviews.ts`) + typed client adapter (`src/services/reviewsService.ts`) with static fallback
 - **CI:** GitHub Actions workflow (`.github/workflows/ci.yml`) running TypeScript checks and production builds
@@ -57,6 +58,8 @@ budva-diving-website/
 | Colors, fonts, radius | `src/styles/tokens.css` |
 
 Images: put web-sized JPGs (about 1200 px wide, under 200 KB) in `public/images/...` and reference them as `/images/...`.
+
+Icons: don't type emojis into the text. Each detail line on an activity card is written as `{ icon: 'duration', label: '3 Hours' }`. The available icon names are `duration`, `schedule`, `boat`, `group`, `depth`, `certification`, `safety` and `bottom-time`, and the editor flags any other name. Set `starred: true` on a badge to put a star in front of it. The icons come from [Lucide](https://lucide.dev) (ISC licence), and the names are mapped to pictures in `src/components/common/Icons.tsx`.
 
 ## Hosting
 
